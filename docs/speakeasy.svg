@@ -68,11 +68,18 @@
 
   <!-- the room -->
   <rect width="1600" height="900" fill="url(#wall)"/>
-  <!-- wainscot panels on the back wall -->
-  <g opacity="0.5" stroke="#000" stroke-width="3" fill="none">
-    <path d="M0 330h1270M0 120h1270"/>
-    <path d="M140 120v210M340 120v210M560 120v210M780 120v210M1000 120v210M1210 120v210"/>
-  </g>
+
+  <!-- the street wall, square to us: darker paper, a chair rail, a baseboard -->
+  <rect x="886" y="0" width="714" height="660" fill="#1b120c"/>
+  <g stroke="#140c07" stroke-width="10" opacity="0.6"><path d="M920 0v660M980 0v660M1040 0v660M1100 0v660M1160 0v660M1220 0v660M1280 0v660M1340 0v660M1400 0v660M1460 0v660M1520 0v660M1580 0v660"/></g>
+  <rect x="886" y="336" width="714" height="10" fill="#3a1e0f"/>
+  <rect x="886" y="346" width="714" height="304" fill="#140c07" opacity="0.6"/>
+  <rect x="886" y="646" width="714" height="16" fill="#2a160c"/>
+  <!-- the floor past the end of the bar -->
+  <path d="M886 662H1600V900H886z" fill="#120b07"/>
+  <g stroke="#000" stroke-opacity="0.45" stroke-width="2"><path d="M886 700H1600M886 750H1600M886 815H1600M1000 662l-60 238M1120 662l-40 238M1240 662l-20 238M1360 662v238M1480 662l20 238"/></g>
+  <!-- the back bar's wall: the same paper, panels in perspective -->
+  <path d="M0 0H858V700H0z" fill="#1a110b" opacity="0.5"/>
 
   <!-- the window: rain, the street, the sign outside read backwards -->
   <rect x="1262" y="102" width="266" height="456" fill="#120b07"/>
@@ -143,10 +150,10 @@
   <g>
   <!-- the back bar -->
   <g>
-    <path d="M40 150.0L860 230.6L860 238.4L40 162.0z" fill="#3a1e0f"/>
-    <path d="M40 290.0L860 322.0L860 329.8L40 302.0z" fill="#3a1e0f"/>
-    <path d="M40 420.0L860 406.8L860 414.6L40 432.0z" fill="#3a1e0f"/>
-    <path d="M40 150.0L860 230.6L860 414.6L40 432.0z" fill="url(#pool)" opacity="0.6"/>
+    <path d="M-20 144.1L860 230.6L860 238.4L-20 156.4z" fill="#3a1e0f"/>
+    <path d="M-20 287.7L860 322.0L860 329.8L-20 300.0z" fill="#3a1e0f"/>
+    <path d="M-20 421.0L860 406.8L860 414.6L-20 433.3z" fill="#3a1e0f"/>
+    <path d="M-20 144.1L860 230.6L860 414.6L-20 433.3z" fill="url(#pool)" opacity="0.6"/>
   </g>
   <!-- bottles: dark glass, labels barely readable -->
   <g font-family="Georgia, serif" text-anchor="middle">
@@ -206,22 +213,30 @@
 
   </g>
   <!-- the corner where the back bar meets the street wall -->
-  <path d="M858 0h28v900h-28z" fill="#1a0e07"/>
+  <linearGradient id="cornerShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0.65"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+  <rect x="886" y="0" width="120" height="660" fill="url(#cornerShade)"/>
+  <path d="M852 0h34v900h-34z" fill="#2a160c"/>
+  <path d="M852 0h10v900h-10z" fill="#3a1e0f"/>
   <path d="M884 0v900" stroke="#ffb35c" stroke-opacity="0.12" stroke-width="2"/>
-  <path d="M858 0v900" stroke="#000" stroke-opacity="0.6" stroke-width="3"/>
+  <path d="M852 0v900" stroke="#000" stroke-opacity="0.7" stroke-width="3"/>
 
   <!-- the bartender: the runtime itself. Big, calm, behind the bar and in line with it, filling
        the MPC's glass from the private reserve. Keeps the books per build; the keys are on the bar. -->
   <g id="bartender" transform="translate(-90 14)">
-    <!-- shoulders, shirt, vest -->
-    <path d="M640 620q-8-160 56-214q42-32 104-34q62 2 104 34q64 54 56 214z" fill="#b9b1a2"/>
-    <path d="M640 620q-8-160 56-214q42-32 104-34q62 2 104 34q64 54 56 214z" fill="#000" opacity="0.32"/>
-    <path d="M714 388q40 28 86 30q46-2 86-30l16 232H698z" fill="#1d1612"/>
-    <path d="M800 420l-24 200M800 420l24 200" stroke="#0e0a08" stroke-width="3"/>
-    <g fill="#9a7a3a"><circle cx="793" cy="460" r="4"/><circle cx="790" cy="496" r="4"/></g>
-    <path d="M792 384l14 10-6 66-12 12-10-14 6-64z" fill="#4a1418"/>
-    <!-- neck -->
-    <path d="M772 322h52v52h-52z" fill="#1d120e"/>
+    <!-- white shirt, sleeves rolled -->
+    <path d="M640 640q-6-150 54-200q40-30 106-40q66 10 106 40q60 50 54 200z" fill="#d6cdbd"/>
+    <path d="M640 640q-6-150 54-200q40-30 106-40q66 10 106 40q60 50 54 200z" fill="url(#faceShade)" opacity="0.8"/>
+    <!-- black vest, cut low, with the shirt and tie showing -->
+    <path d="M708 424q-34 16-38 60v156h260V484q-4-44-38-60l-92 96z" fill="#121010"/>
+    <path d="M708 424l92 96 92-96" stroke="#2a2626" stroke-width="3" fill="none"/>
+    <g fill="#9a7a3a"><circle cx="800" cy="546" r="4"/><circle cx="800" cy="574" r="4"/><circle cx="800" cy="602" r="4"/></g>
+    <path d="M742 470q10 30 0 60M858 470q-10 30 0 60" stroke="#2a2626" stroke-width="3" fill="none"/>
+    <!-- tie -->
+    <path d="M792 416l8 6 8-6-3 74-5 12-5-12z" fill="#5a1418"/>
+    <!-- neck and collar -->
+    <path d="M776 340h48v74h-48z" fill="#1d120e"/>
+    <path d="M776 340h48v26q-24 10-48 0z" fill="#000" opacity="0.35"/>
+    <path d="M774 400l26 22 26-22 6 10-32 18-32-18z" fill="#ece4d4"/>
     <g transform="translate(0 18)">
     <!-- head, three-quarters to his right (our left), eyes down on the pour -->
     <path d="M744 236q2-70 56-74q54 4 58 74v28q-4 56-58 64q-54-8-56-64z" fill="#2a1b16"/>
@@ -244,7 +259,7 @@
     <path d="M744 240q0-50 30-70" stroke="#ffb35c" stroke-opacity="0.45" stroke-width="3" fill="none"/>
     </g>
     <!-- the pouring arm: rolled sleeve, garter, the private reserve tipped over the MPC's glass -->
-    <path d="M708 398q-50 8-62 50" stroke="#b9b1a2" stroke-width="38" stroke-linecap="round" fill="none"/>
+    <path d="M708 398q-50 8-62 50" stroke="#d6cdbd" stroke-width="38" stroke-linecap="round" fill="none"/>
     <path d="M672 404q-10 8-14 22" stroke="#7a1d2c" stroke-width="6" fill="none"/>
     <path d="M650 450q22 6 42-2" stroke="#2a1b16" stroke-width="26" stroke-linecap="round" fill="none"/>
     <g transform="translate(752 490) rotate(143)">
@@ -257,18 +272,19 @@
     <circle cx="694" cy="448" r="14" fill="#2a1b16"/>
     <path d="M735 504q3 26 1 52" stroke="#c87a2a" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
     <!-- the other arm, coming down to the ledger -->
-    <path d="M892 398q40 30 30 104" stroke="#b9b1a2" stroke-width="38" stroke-linecap="round" fill="none"/>
+    <path d="M892 398q40 30 30 104" stroke="#d6cdbd" stroke-width="38" stroke-linecap="round" fill="none"/>
     <path d="M930 424q8 10 8 24" stroke="#7a1d2c" stroke-width="6" fill="none"/>
   </g>
 
   <!-- the bar counter, running off past the window -->
-  <path d="M0 640L1600 470L1600 482L0 690z" fill="url(#barTop)"/>
-  <path d="M0 640L1600 470" stroke="#c2803d" stroke-opacity="0.45" stroke-width="2"/>
-  <path d="M0 690L1600 482L1600 900L0 900z" fill="url(#barFace)"/>
-  <path d="M200 664v236M430 634v266M660 604v296M880 576v324M1100 547v353M1320 518v382M1540 490v410" stroke="#000" stroke-opacity="0.5" stroke-width="3"/>
-  <path d="M0 860L1600 640" stroke="#7a5a2a" stroke-opacity="0.6" stroke-width="7"/>
+  <path d="M0 640L1340 498L1346 502L1346 518L1340 516L0 690z" fill="url(#barTop)"/>
+  <path d="M0 640L1340 498" stroke="#c2803d" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M0 690L1340 516L1340 900L0 900z" fill="url(#barFace)"/><path d="M1340 516V900" stroke="#c2803d" stroke-opacity="0.25" stroke-width="3"/>
+  <path d="M200 664v236M430 634v266M660 604v296M880 576v324M1100 547v353" stroke="#000" stroke-opacity="0.5" stroke-width="3"/>
+  <path d="M0 860L1340 676" stroke="#7a5a2a" stroke-opacity="0.6" stroke-width="7"/>
   <ellipse cx="430" cy="610" rx="300" ry="34" fill="#ffb35c" opacity="0.16" filter="url(#haze)"/>
 
+  <path d="M1270 662L1150 900H1560L1520 662z" fill="#6d8fb0" opacity="0.07"/>
   <!-- the hanging lamp, off to the side over the MPC -->
   <g transform="translate(-330 0)">
   <path d="M760 0v118" stroke="#0a0604" stroke-width="3"/>
@@ -346,7 +362,7 @@
     <g transform="translate(78.65217391304348 -158.43478260869566)"><path d="M0 0h34l-3 40H3z" fill="#d9c7a6" opacity="0.22" stroke="#d9c7a6" stroke-opacity="0.55" stroke-width="2"/><path d="M2 19h30l-2 19H4z" fill="#c87a2a" opacity="0.85"/></g>
     <circle cx="95.65217391304348" cy="-130.43478260869566" r="12" fill="#d9d0c0"/>
   </g>
-  <g id="oxi" transform="translate(1310 630) scale(-1.00 1.0)">
+  <g id="oxi" transform="translate(1250 640) scale(-1.00 1.0)">
     <rect x="-5" y="4" width="10" height="900" fill="#0a0604"/>
     <ellipse cx="0" cy="170" rx="34" ry="6" fill="none" stroke="#2a1a10" stroke-width="5"/>
     <ellipse cx="0" cy="2" rx="50" ry="10" fill="#2a0c10"/>
