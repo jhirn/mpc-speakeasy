@@ -1,0 +1,340 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Helvetica, Arial, sans-serif">
+  <title>MPC Speakeasy: MIDI controllers drinking at a speakeasy bar, a mean-mugging bartender, and a back bar stocked with hooks, trampolines and memory addresses</title>
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d0907"/>
+      <stop offset="0.55" stop-color="#241509"/>
+      <stop offset="1" stop-color="#120a05"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0.5" cy="0.32" r="0.6">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.32"/>
+      <stop offset="0.5" stop-color="#ff8c1a" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="brick" width="80" height="40" patternUnits="userSpaceOnUse">
+      <rect width="80" height="40" fill="#2b170c"/>
+      <rect x="1" y="1" width="78" height="18" rx="2" fill="#3a1f10"/>
+      <rect x="-39" y="21" width="78" height="18" rx="2" fill="#341b0d"/>
+      <rect x="41" y="21" width="78" height="18" rx="2" fill="#341b0d"/>
+    </pattern>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b3a1c"/>
+      <stop offset="0.12" stop-color="#4a2612"/>
+      <stop offset="1" stop-color="#22110a"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a5a2c"/>
+      <stop offset="1" stop-color="#5c3017"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="0.5" stop-color="#c8962e"/>
+      <stop offset="1" stop-color="#7a5310"/>
+    </linearGradient>
+    <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.35"/>
+      <stop offset="0.3" stop-color="#fff" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="neon" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+
+  <!-- the room -->
+  <rect width="1600" height="900" fill="url(#room)"/>
+  <rect width="1600" height="560" fill="url(#brick)" opacity="0.85"/>
+  <rect width="1600" height="560" fill="url(#lamp)"/>
+  <rect width="1600" height="900" fill="url(#lamp)"/>
+
+  <!-- neon sign -->
+  <g filter="url(#neon)">
+    <rect x="560" y="34" width="480" height="96" rx="18" fill="none" stroke="#ff2e88" stroke-width="5"/>
+    <text x="800" y="104" text-anchor="middle" font-size="62" font-weight="700" letter-spacing="10" fill="none" stroke="#ff5aa8" stroke-width="3.5">SPEAKEASY</text>
+  </g>
+  <!-- a second neon on the wall: MPC -->
+  <g filter="url(#neon)">
+    <rect x="216" y="44" width="150" height="66" rx="14" fill="none" stroke="#5ff2ff" stroke-width="4"/>
+    <text x="291" y="92" text-anchor="middle" font-size="38" font-weight="700" letter-spacing="6" fill="none" stroke="#7ff6ff" stroke-width="2.5">MPC</text>
+  </g>
+
+  <!-- back bar: shelves of contraband -->
+  <g id="shelves">
+    <rect x="120" y="282" width="1360" height="16" fill="url(#top)"/>
+    <rect x="120" y="298" width="1360" height="8" fill="#1a0d05"/>
+    <rect x="120" y="430" width="1360" height="16" fill="url(#top)"/>
+    <rect x="120" y="446" width="1360" height="8" fill="#1a0d05"/>
+  </g>
+
+  <!-- upper shelf bottles: x = left edge, label -->
+  <g font-weight="700" text-anchor="middle">
+    <!-- tall bottle -->
+    <g transform="translate(150 150)">
+      <path d="M20 0h20v30q16 10 16 30v72H4V60q0-20 16-30z" fill="#1f6b3a" opacity="0.9"/>
+      <rect x="20" y="-8" width="20" height="10" fill="#c8962e"/>
+      <rect x="8" y="72" width="44" height="40" rx="3" fill="#f3e2b8"/>
+      <text x="30" y="88" font-size="9" fill="#3a1f10">HOOK</text>
+      <text x="30" y="102" font-size="7" fill="#7a2b10">0x1e25880</text>
+      <path d="M8 60h6v68H8z" fill="url(#glassG)"/>
+    </g>
+    <!-- round flask -->
+    <g transform="translate(230 186)">
+      <circle cx="34" cy="62" r="34" fill="#7a1d2c" opacity="0.92"/>
+      <rect x="24" y="0" width="20" height="34" fill="#7a1d2c"/>
+      <rect x="22" y="-6" width="24" height="10" rx="2" fill="#2b170c"/>
+      <rect x="6" y="52" width="56" height="26" rx="3" fill="#f3e2b8"/>
+      <text x="34" y="64" font-size="7" fill="#3a1f10">TRAMPOLINE</text>
+      <text x="34" y="74" font-size="7" fill="#7a2b10">adrp → ldr</text>
+      <ellipse cx="22" cy="52" rx="6" ry="16" fill="url(#glassG)"/>
+    </g>
+    <!-- square decanter -->
+    <g transform="translate(320 168)">
+      <path d="M10 30h52v84H10z" fill="#c96f16" opacity="0.9"/>
+      <path d="M26 6h20v24H26z" fill="#c96f16" opacity="0.9"/>
+      <circle cx="36" cy="2" r="9" fill="#e8c88a" opacity="0.8"/>
+      <rect x="14" y="58" width="44" height="34" rx="3" fill="#111"/>
+      <text x="36" y="73" font-size="9" fill="#ffd36a">setMode()</text>
+      <text x="36" y="85" font-size="7" fill="#ffd36a">0x1e63960</text>
+      <path d="M12 32h6v80h-6z" fill="url(#glassG)"/>
+    </g>
+    <!-- skinny -->
+    <g transform="translate(410 140)">
+      <path d="M14 0h12v46q12 12 12 34v62H2V80q0-22 12-34z" fill="#2c3d8f" opacity="0.92"/>
+      <rect x="6" y="88" width="28" height="44" rx="3" fill="#f3e2b8"/>
+      <text x="20" y="104" font-size="7" fill="#3a1f10" transform="rotate(0)">RAW</text>
+      <text x="20" y="116" font-size="7" fill="#3a1f10">MIDI</text>
+      <text x="20" y="127" font-size="6" fill="#7a2b10">0x90 0x00</text>
+    </g>
+    <!-- jug with XXX -->
+    <g transform="translate(470 176)">
+      <path d="M8 26q0-14 22-14h16q22 0 22 14v76q0 8-8 8H16q-8 0-8-8z" fill="#5c4a3a"/>
+      <path d="M68 36q22 0 22 22t-22 22" fill="none" stroke="#5c4a3a" stroke-width="8"/>
+      <rect x="28" y="0" width="20" height="14" fill="#3a2c20"/>
+      <text x="38" y="72" font-size="24" fill="#f3e2b8">XXX</text>
+      <text x="38" y="92" font-size="8" fill="#f3e2b8">LD_PRELOAD</text>
+    </g>
+    <!-- right side of upper shelf -->
+    <g transform="translate(1040 152)">
+      <path d="M20 0h20v30q16 10 16 30v70H4V60q0-20 16-30z" fill="#4b1a5e" opacity="0.92"/>
+      <rect x="8" y="70" width="44" height="40" rx="3" fill="#f3e2b8"/>
+      <text x="30" y="86" font-size="9" fill="#3a1f10">LEARN</text>
+      <text x="30" y="100" font-size="7" fill="#7a2b10">+0x53</text>
+      <path d="M8 60h6v66H8z" fill="url(#glassG)"/>
+    </g>
+    <g transform="translate(1120 178)">
+      <path d="M6 20h56v84H6z" rx="6" fill="#1d6f6a" opacity="0.92"/>
+      <rect x="24" y="0" width="20" height="22" fill="#1d6f6a"/>
+      <rect x="20" y="-6" width="28" height="9" fill="#c8962e"/>
+      <rect x="10" y="44" width="48" height="40" rx="3" fill="#f3e2b8"/>
+      <text x="34" y="60" font-size="7.5" fill="#3a1f10">Property</text>
+      <text x="34" y="72" font-size="7.5" fill="#3a1f10">&lt;bool&gt;::set</text>
+      <text x="34" y="81" font-size="6" fill="#7a2b10">0x14e2700</text>
+    </g>
+    <g transform="translate(1210 150)">
+      <path d="M16 0h16v40q14 14 14 36v56H2V76q0-22 14-36z" fill="#8f6a12" opacity="0.92"/>
+      <rect x="6" y="82" width="36" height="40" rx="3" fill="#111"/>
+      <text x="24" y="98" font-size="7" fill="#ffd36a">EDIT</text>
+      <text x="24" y="108" font-size="7" fill="#ffd36a">BAR</text>
+      <text x="24" y="118" font-size="6" fill="#ffd36a">+0x160</text>
+    </g>
+    <g transform="translate(1280 196)">
+      <circle cx="40" cy="52" r="36" fill="#a3201f" opacity="0.9"/>
+      <rect x="30" y="0" width="20" height="20" fill="#a3201f"/>
+      <rect x="26" y="-6" width="28" height="10" rx="2" fill="#2b170c"/>
+      <rect x="8" y="40" width="64" height="26" rx="3" fill="#f3e2b8"/>
+      <text x="40" y="52" font-size="7.5" fill="#3a1f10">MAIN THREAD</text>
+      <text x="40" y="62" font-size="6.5" fill="#7a2b10">eventfd · poll()</text>
+    </g>
+    <g transform="translate(1380 160)">
+      <path d="M20 0h16v30q20 10 20 34v68H0V64q0-24 20-34z" fill="#26313a" opacity="0.95"/>
+      <rect x="6" y="76" width="44" height="40" rx="3" fill="#f3e2b8"/>
+      <text x="28" y="92" font-size="9" fill="#3a1f10">dc cvau</text>
+      <text x="28" y="106" font-size="9" fill="#3a1f10">ic ivau</text>
+    </g>
+
+    <!-- lower shelf: rows of small bottles and jars -->
+    <g transform="translate(150 336)">
+      <g><path d="M10 8h16v14q10 6 10 18v54H0V40q0-12 10-18z" fill="#c96f16" opacity="0.85"/><rect x="4" y="54" width="28" height="22" fill="#f3e2b8"/><text x="18" y="68" font-size="7" fill="#3a1f10">0x6C</text></g>
+      <g transform="translate(46 0)"><path d="M10 8h16v14q10 6 10 18v54H0V40q0-12 10-18z" fill="#c96f16" opacity="0.85"/><rect x="4" y="54" width="28" height="22" fill="#f3e2b8"/><text x="18" y="68" font-size="7" fill="#3a1f10">0x6D</text></g>
+      <g transform="translate(92 0)"><path d="M10 8h16v14q10 6 10 18v54H0V40q0-12 10-18z" fill="#c96f16" opacity="0.85"/><rect x="4" y="54" width="28" height="22" fill="#f3e2b8"/><text x="18" y="68" font-size="7" fill="#3a1f10">0x3B</text></g>
+      <g transform="translate(150 20)"><rect width="70" height="74" rx="8" fill="#e8d9a8" opacity="0.25" stroke="#e8d9a8" stroke-opacity="0.5"/><rect x="6" y="-8" width="58" height="10" rx="3" fill="#7a5310"/>
+        <circle cx="20" cy="50" r="7" fill="#ffcc33"/><circle cx="38" cy="56" r="7" fill="#ffcc33"/><circle cx="52" cy="44" r="7" fill="#ffcc33"/><circle cx="30" cy="36" r="7" fill="#ffcc33"/>
+        <text x="35" y="22" font-size="8" fill="#f3e2b8">LED CC 0x5A</text></g>
+      <g transform="translate(240 0)"><path d="M14 0h12v36q12 10 12 28v30H2V64q0-18 12-28z" fill="#1f6b3a" opacity="0.85"/><rect x="4" y="60" width="32" height="22" fill="#111"/><text x="20" y="74" font-size="6.5" fill="#5ff2ff">TOUCH</text></g>
+      <g transform="translate(290 0)"><path d="M14 0h12v36q12 10 12 28v30H2V64q0-18 12-28z" fill="#1f6b3a" opacity="0.85"/><rect x="4" y="60" width="32" height="22" fill="#111"/><text x="20" y="74" font-size="6.5" fill="#5ff2ff">evdev</text></g>
+    </g>
+    <g transform="translate(1040 336)">
+      <g><path d="M10 8h16v14q10 6 10 18v54H0V40q0-12 10-18z" fill="#4b1a5e" opacity="0.85"/><rect x="4" y="54" width="28" height="22" fill="#f3e2b8"/><text x="18" y="68" font-size="7" fill="#3a1f10">ADD</text></g>
+      <g transform="translate(46 0)"><path d="M10 8h16v14q10 6 10 18v54H0V40q0-12 10-18z" fill="#4b1a5e" opacity="0.85"/><rect x="4" y="54" width="28" height="22" fill="#f3e2b8"/><text x="18" y="68" font-size="6.5" fill="#3a1f10">RANGE</text></g>
+      <g transform="translate(92 0)"><path d="M10 8h16v14q10 6 10 18v54H0V40q0-12 10-18z" fill="#4b1a5e" opacity="0.85"/><rect x="4" y="54" width="28" height="22" fill="#f3e2b8"/><text x="18" y="68" font-size="6" fill="#3a1f10">TOGGLE</text></g>
+      <g transform="translate(150 6)"><rect width="100" height="88" rx="6" fill="#3a1f10" stroke="#c8962e" stroke-width="2"/>
+        <text x="50" y="28" font-size="11" fill="#c8962e">FIRMWARE</text><text x="50" y="46" font-size="9" fill="#f3e2b8">20261129</text><text x="50" y="60" font-size="9" fill="#f3e2b8">170449</text><text x="50" y="78" font-size="7" fill="#c8962e">VINTAGE 3.11</text></g>
+      <g transform="translate(270 0)"><path d="M14 0h12v36q12 10 12 28v30H2V64q0-18 12-28z" fill="#8f6a12" opacity="0.85"/><rect x="4" y="60" width="32" height="22" fill="#f3e2b8"/><text x="20" y="74" font-size="6.5" fill="#3a1f10">GHIDRA</text></g>
+      <g transform="translate(320 0)"><path d="M14 0h12v36q12 10 12 28v30H2V64q0-18 12-28z" fill="#a3201f" opacity="0.85"/><rect x="4" y="60" width="32" height="22" fill="#f3e2b8"/><text x="20" y="74" font-size="7" fill="#3a1f10">SHIFT</text></g>
+    </g>
+  </g>
+
+  <!-- the bartender -->
+  <g id="bartender">
+    <!-- body -->
+    <path d="M640 430q0-70 80-86h160q80 16 80 86v190H640z" fill="#ece6da"/>
+    <path d="M700 350l100 160 100-160 30 20v250H670V370z" fill="#1b1b1f"/>
+    <path d="M760 350l40 70 40-70z" fill="#ece6da"/>
+    <!-- bow tie -->
+    <path d="M770 356l30 14 30-14v32l-30-14-30 14z" fill="#a3201f"/>
+    <circle cx="800" cy="372" r="7" fill="#6e1414"/>
+    <!-- vest buttons -->
+    <circle cx="800" cy="450" r="5" fill="#c8962e"/>
+    <circle cx="800" cy="488" r="5" fill="#c8962e"/>
+    <circle cx="800" cy="526" r="5" fill="#c8962e"/>
+    <!-- crossed arms -->
+    <path d="M650 520q40-40 150-30q110-10 150 30q-10 40-60 42H710q-50-2-60-42z" fill="#ece6da"/>
+    <path d="M660 528q60 22 140 10" fill="none" stroke="#c9c1b3" stroke-width="4"/>
+    <path d="M940 528q-60 22-140 10" fill="none" stroke="#c9c1b3" stroke-width="4"/>
+    <rect x="652" y="508" width="40" height="22" rx="4" fill="#1b1b1f"/>
+    <rect x="908" y="508" width="40" height="22" rx="4" fill="#1b1b1f"/>
+    <!-- tattoo of a 4x4 pad grid on the forearm -->
+    <g transform="translate(860 520)" fill="#3e5e8f" opacity="0.8">
+      <rect width="6" height="6"/><rect x="8" width="6" height="6"/><rect x="16" width="6" height="6"/>
+      <rect y="8" width="6" height="6"/><rect x="8" y="8" width="6" height="6"/><rect x="16" y="8" width="6" height="6"/>
+    </g>
+    <!-- neck and head -->
+    <rect x="775" y="300" width="50" height="50" fill="#c98a5e"/>
+    <path d="M720 220q0-90 80-90t80 90v40q0 60-80 60t-80-60z" fill="#d89a6a"/>
+    <!-- flat cap -->
+    <path d="M710 196q10-70 90-74q80 4 92 70q-20-14-92-16q-70 2-90 20z" fill="#2b2b33"/>
+    <path d="M708 192q-10 6 0 14q40-14 110-12q70-2 92 10q8-8-2-14q-24-12-100-12t-100 14z" fill="#1d1d24"/>
+    <!-- ears -->
+    <ellipse cx="718" cy="240" rx="12" ry="18" fill="#c98a5e"/>
+    <ellipse cx="882" cy="240" rx="12" ry="18" fill="#c98a5e"/>
+    <!-- angry brows -->
+    <path d="M742 214l46 14" stroke="#1d1d24" stroke-width="10" stroke-linecap="round"/>
+    <path d="M858 214l-46 14" stroke="#1d1d24" stroke-width="10" stroke-linecap="round"/>
+    <!-- squinting eyes -->
+    <path d="M750 238q18-8 34 2" stroke="#1d1d24" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M850 238q-18-8-34 2" stroke="#1d1d24" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="768" cy="240" r="3.5" fill="#1d1d24"/>
+    <circle cx="832" cy="240" r="3.5" fill="#1d1d24"/>
+    <!-- nose -->
+    <path d="M800 244q-10 22 0 30q10 0 12-6" fill="none" stroke="#a96a43" stroke-width="4" stroke-linecap="round"/>
+    <!-- handlebar moustache -->
+    <path d="M752 290q24-22 48-8q24-14 48 8q14 4 18-8q-4 22-22 16q-22-14-44-2q-22-12-44 2q-18 6-22-16q4 12 18 8z" fill="#1d1d24"/>
+    <!-- scowl -->
+    <path d="M782 304q18-8 36 0" stroke="#7a3d22" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- scar -->
+    <path d="M858 252l14 22" stroke="#a96a43" stroke-width="3" stroke-linecap="round"/>
+    <!-- towel over shoulder -->
+    <path d="M880 352q30 10 40 70l-26 6q-6-40-30-62z" fill="#f3e2b8"/>
+  </g>
+
+  <!-- the bar counter -->
+  <rect x="0" y="600" width="1600" height="300" fill="url(#wood)"/>
+  <rect x="0" y="584" width="1600" height="26" rx="4" fill="url(#top)"/>
+  <rect x="0" y="606" width="1600" height="6" fill="#2b170c"/>
+  <g stroke="#2b170c" stroke-width="3" opacity="0.6">
+    <path d="M0 700h1600M0 800h1600"/>
+    <path d="M200 612v288M520 612v288M840 612v288M1160 612v288M1480 612v288"/>
+  </g>
+  <rect x="0" y="840" width="1600" height="12" rx="6" fill="url(#brass)"/>
+
+  <!-- a glass the bartender is ignoring -->
+  <g transform="translate(980 520)">
+    <path d="M0 0h36l-4 64H4z" fill="#ffffff" opacity="0.18" stroke="#fff" stroke-opacity="0.5"/>
+    <path d="M3 30h30l-2 32H5z" fill="#d8862a" opacity="0.8"/>
+  </g>
+
+  <!-- patron 1: an MPC with a martini -->
+  <g id="mpc" transform="translate(150 470)">
+    <!-- stool -->
+    <rect x="70" y="250" width="16" height="170" fill="#1a0d05"/>
+    <ellipse cx="78" cy="250" rx="70" ry="16" fill="#7a1d2c"/>
+    <!-- body -->
+    <rect x="0" y="0" width="200" height="240" rx="14" fill="#2a2a2f" stroke="#0e0e10" stroke-width="4"/>
+    <!-- screen face -->
+    <rect x="18" y="16" width="164" height="72" rx="6" fill="#0c1320"/>
+    <path d="M44 44q16-10 32 0" stroke="#5ff2ff" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+    <path d="M124 44q16-10 32 0" stroke="#5ff2ff" stroke-width="5" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+    <path d="M78 66q22 12 44 0" stroke="#5ff2ff" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+    <!-- pads -->
+    <g fill="#c22a3a">
+      <rect x="22" y="104" width="34" height="30" rx="4"/><rect x="62" y="104" width="34" height="30" rx="4" fill="#ff5a6a"/><rect x="102" y="104" width="34" height="30" rx="4"/><rect x="142" y="104" width="34" height="30" rx="4"/>
+      <rect x="22" y="140" width="34" height="30" rx="4"/><rect x="62" y="140" width="34" height="30" rx="4"/><rect x="102" y="140" width="34" height="30" rx="4" fill="#ff5a6a"/><rect x="142" y="140" width="34" height="30" rx="4"/>
+      <rect x="22" y="176" width="34" height="30" rx="4" fill="#ff5a6a"/><rect x="62" y="176" width="34" height="30" rx="4"/><rect x="102" y="176" width="34" height="30" rx="4"/><rect x="142" y="176" width="34" height="30" rx="4"/>
+    </g>
+    <text x="100" y="228" text-anchor="middle" font-size="12" font-weight="700" fill="#888">MPC</text>
+    <!-- arm and martini -->
+    <path d="M196 120q60 0 74-40" fill="none" stroke="#2a2a2f" stroke-width="14" stroke-linecap="round"/>
+    <g transform="translate(244 18)">
+      <path d="M0 0h56L28 34z" fill="#bfe6ff" opacity="0.55" stroke="#fff" stroke-opacity="0.8" stroke-width="2"/>
+      <path d="M8 6h40L28 28z" fill="#b8f0c8" opacity="0.8"/>
+      <circle cx="34" cy="14" r="6" fill="#6b8e23"/>
+      <path d="M28 34v30M14 66h28" stroke="#fff" stroke-opacity="0.8" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- patron 2: a keyboard controller with a lowball -->
+  <g id="keys" transform="translate(470 520)">
+    <rect x="110" y="200" width="16" height="200" fill="#1a0d05"/>
+    <ellipse cx="118" cy="200" rx="80" ry="16" fill="#7a1d2c"/>
+    <rect x="0" y="0" width="250" height="190" rx="12" fill="#1f2a44" stroke="#0e0e10" stroke-width="4"/>
+    <!-- knob eyes (one squinting) -->
+    <circle cx="80" cy="44" r="20" fill="#d9d9d9"/><circle cx="80" cy="44" r="8" fill="#111"/><path d="M80 24v14" stroke="#ff5a00" stroke-width="4"/>
+    <circle cx="170" cy="44" r="20" fill="#d9d9d9"/><path d="M152 44h36" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+    <!-- grin -->
+    <path d="M96 84q30 20 60 0" stroke="#5ff2ff" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+    <!-- keys -->
+    <rect x="14" y="110" width="222" height="68" rx="4" fill="#f4f4f4"/>
+    <g stroke="#999" stroke-width="2"><path d="M42 110v68M70 110v68M98 110v68M126 110v68M154 110v68M182 110v68M210 110v68"/></g>
+    <g fill="#111"><rect x="34" y="110" width="14" height="40"/><rect x="62" y="110" width="14" height="40"/><rect x="118" y="110" width="14" height="40"/><rect x="146" y="110" width="14" height="40"/><rect x="174" y="110" width="14" height="40"/></g>
+    <!-- arm and lowball -->
+    <path d="M246 100q50 10 60-30" fill="none" stroke="#1f2a44" stroke-width="14" stroke-linecap="round"/>
+    <g transform="translate(286 20)">
+      <path d="M0 0h44l-4 50H4z" fill="#ffffff" opacity="0.2" stroke="#fff" stroke-opacity="0.7" stroke-width="2"/>
+      <path d="M3 20h38l-3 28H6z" fill="#c96f16" opacity="0.85"/>
+      <rect x="10" y="12" width="14" height="14" rx="2" fill="#e8f6ff" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- patron 3: a knob box with a tiki drink -->
+  <g id="knobs" transform="translate(1120 470)">
+    <rect x="90" y="250" width="16" height="170" fill="#1a0d05"/>
+    <ellipse cx="98" cy="250" rx="70" ry="16" fill="#7a1d2c"/>
+    <rect x="0" y="0" width="200" height="240" rx="14" fill="#1b1b1f" stroke="#0e0e10" stroke-width="4"/>
+    <g>
+      <!-- 4x4 knobs; two are eyes, glowing -->
+      <g fill="#3a3a42" stroke="#111" stroke-width="2">
+        <circle cx="40" cy="40" r="16"/><circle cx="160" cy="40" r="16"/>
+        <circle cx="40" cy="160" r="16"/><circle cx="80" cy="160" r="16"/><circle cx="120" cy="160" r="16"/><circle cx="160" cy="160" r="16"/>
+        <circle cx="40" cy="200" r="16"/><circle cx="80" cy="200" r="16"/><circle cx="120" cy="200" r="16"/><circle cx="160" cy="200" r="16"/>
+        <circle cx="40" cy="80" r="16"/><circle cx="160" cy="80" r="16"/><circle cx="40" cy="120" r="16"/><circle cx="160" cy="120" r="16"/>
+      </g>
+      <g filter="url(#glow)">
+        <circle cx="80" cy="60" r="20" fill="none" stroke="#ff2e88" stroke-width="5" stroke-dasharray="80 50"/>
+        <circle cx="120" cy="60" r="20" fill="none" stroke="#5ff2ff" stroke-width="5" stroke-dasharray="40 90"/>
+        <circle cx="80" cy="60" r="7" fill="#fff"/><circle cx="120" cy="60" r="7" fill="#fff"/>
+      </g>
+      <path d="M80 110q20 14 40 0" stroke="#ff2e88" stroke-width="4" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+    </g>
+    <!-- arm and tiki glass with an umbrella -->
+    <path d="M4 110q-60 10-60-40" fill="none" stroke="#1b1b1f" stroke-width="14" stroke-linecap="round"/>
+    <g transform="translate(-88 -10)">
+      <path d="M6 30h40l-4 60H10z" fill="#ff8c1a" opacity="0.85" stroke="#fff" stroke-opacity="0.5" stroke-width="2"/>
+      <path d="M26 30l-14-40" stroke="#fff" stroke-width="2"/>
+      <path d="M-6 -10q18-22 36 0z" fill="#ff2e88"/>
+      <circle cx="40" cy="30" r="8" fill="#ffd36a"/>
+    </g>
+  </g>
+
+  <!-- haze -->
+  <g opacity="0.12" filter="url(#soft)">
+    <ellipse cx="420" cy="440" rx="260" ry="40" fill="#fff"/>
+    <ellipse cx="1180" cy="420" rx="240" ry="36" fill="#fff"/>
+  </g>
+</svg>

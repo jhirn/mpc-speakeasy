@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/speakeasy.svg" alt="MIDI controllers drinking at a speakeasy bar, a scowling bartender, and a back bar stocked with hooks, trampolines and memory addresses"></p>
+
 # MPC Speakeasy
 
 A shared runtime for MPC add-ins that need more than Akai's controller API offers: pressing
