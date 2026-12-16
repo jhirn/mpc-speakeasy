@@ -50,7 +50,7 @@ const char *sys_path(const char *path) {
 	static char buf[4][300];
 	static int k;
 	const char *root = getenv("SPEAKEASY_ROOT");
-	if (root && *root) {
+	if (root && *root && (prefix(path, "/etc/") || prefix(path, "/proc/"))) {
 		char *b = buf[k++ & 3];
 		snprintf(b, 300, "%s%s", root, path);
 		return b;

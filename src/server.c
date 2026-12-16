@@ -21,7 +21,7 @@ static struct client {
 	int fd;
 	unsigned topics; // bit per TOPICS entry
 	char in[LINE];
-	int n;
+	int n, skipping; // skipping: the rest of a line too long to keep, up to its newline
 } clients[MAXCLIENTS];
 static volatile unsigned wanted; // any client's topics: event() skips the rest
 
@@ -172,14 +172,16 @@ static void on_readable(struct client *c) {
 				break;
 			}
 		if (nl < 0) {
-			if (c->n >= LINE - 1) { // a line longer than any command: drop it
-				send_line(c, "err line too long");
+			if (c->n >= LINE - 1) { // a line longer than any command: drop it, to its newline
+				if (!c->skipping) send_line(c, "err line too long");
+				c->skipping = 1;
 				c->n = 0;
 			}
 			return;
 		}
 		c->in[nl] = 0;
-		on_line(c, c->in);
+		if (c->skipping) c->skipping = 0;
+		else on_line(c, c->in);
 		if (c->fd < 0) return;
 		int rest = c->n - nl - 1;
 		for (int i = 0; i < rest; i++) c->in[i] = c->in[nl + 1 + i];
@@ -227,7 +229,7 @@ static void *serve(void *arg) {
 					r_close(fd);
 					continue;
 				}
-				clients[k].fd = fd, clients[k].topics = 0, clients[k].n = 0;
+				clients[k].fd = fd, clients[k].topics = 0, clients[k].n = 0, clients[k].skipping = 0;
 			} else on_readable(&clients[map[i]]);
 		}
 		actions_tick();

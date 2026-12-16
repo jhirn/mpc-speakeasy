@@ -6,12 +6,13 @@ A shared runtime for MPC add-ins that need more than Akai's controller API offer
 front-panel buttons, tapping the touchscreen, and calling the MPC app's own functions directly.
 One add-in owns those hooks; other add-ins use it instead of carrying their own.
 
-> Pre-alpha. The code still lives in [MPC Sidekick](https://github.com/jhirn/mpc-sidekick)'s
-> `addin/panel.c` and moves here next.
+> 0.1.0, not released yet. Ported from [MPC Sidekick](https://github.com/jhirn/mpc-sidekick)'s
+> add-in, where it ran on a Live III; this standalone build is tested in CI (a fake MPC on Linux) and
+> has its emulator scenarios written, but hasn't run on a device yet.
 
 ## What it does today
 
-Working on an MPC Live III with MPC OS 3.11 (build `20261129170449`), in Sidekick:
+On an MPC Live III with MPC OS 3.11 (build `20261129170449`):
 
 - **Q-Link mode, set directly.** All 15 modes switch instantly by calling MPC's own
   `QLinkModeController::setMode` on its main thread: no overlay, no held Q-Link button. Every
@@ -25,7 +26,21 @@ Working on an MPC Live III with MPC OS 3.11 (build `20261129170449`), in Sidekic
 - **Touchscreen taps.** Inject taps and watch touches; used to pick a Q-Link mode from the
   overlay on builds without a direct route.
 
-Details, addresses and evidence for each: [CATALOG.md](CATALOG.md).
+Every command and event, and where each works: [docs/CAPABILITIES.md](docs/CAPABILITIES.md).
+How each is done, with addresses and evidence: [CATALOG.md](CATALOG.md).
+
+## Using it
+
+Install the release zip like any Open MPC add-in (its `install.sh`, or the Plugin Manager). Then, on the MPC:
+
+```sh
+/data/mpc-addins/speakeasy/speakeasy status            # what it found: build, device, what's available
+/data/mpc-addins/speakeasy/speakeasy qlink mode pan    # any command
+/data/mpc-addins/speakeasy/speakeasy watch mode learn  # events as they happen
+```
+
+An add-in talks to the socket, `/run/speakeasy.sock`, in any language: one line per command, one per reply, events for the topics
+it subscribes to ([docs/PROTOCOL.md](docs/PROTOCOL.md)). Go has a client package: `github.com/jhirn/mpc-speakeasy/client`.
 
 ## Why
 
@@ -77,8 +92,11 @@ Q-Link mode to Pan", "press Shift", "turn LEARN on") and never touch the mechani
 
 ## Roadmap
 
-- **Extract** Sidekick's `panel.c` into `speakeasy.so`, with the socket API, a small C and Go
-  client library, and a CLI. Sidekick becomes the first client.
+- **Done:** Sidekick's `panel.c` extracted into `speakeasy.so`, with the socket API, a Go client
+  and a CLI. Next, Sidekick becomes its first client.
+- **The emulator tests running:** `compat/` holds Speakeasy's scenarios for
+  [open-mpc/mpc-compat-tests](https://github.com/open-mpc/mpc-compat-tests) (install, MPC OS 3.11's
+  direct functions, observe-only elsewhere, removal). They need the harness's firmware access to run.
 - **Comprehensive regression tests:** every action and event, run against a real MPC per build,
   plus unit tests for profile parsing and the socket protocol that run anywhere.
 - **CI builds with attestation,** meeting the Open MPC trust chain proposal: reproducible builds
@@ -95,6 +113,16 @@ Q-Link mode to Pan", "press Shift", "turn LEARN on") and never touch the mechani
   and one button map per model instead of one per add-in.
 
 ## Contributing
+
+```sh
+mise run build              # speakeasy.so and the speakeasy client for the MPC, into dist/
+mise run test               # unit and Go tests here; the integration tests too on Linux
+mise run release            # the Open MPC add-in zip, checked as the catalog checks it
+COMPAT=../mpc-compat-tests compat/run.sh -i mpc-g2-3110   # the emulator scenarios
+```
+
+The code: `src/panel.c` (the panel and touchscreen hooks), `src/patch.c` (code patching and the main thread), `src/mpc311.c`
+(MPC OS 3.11's functions), `src/actions.c` (the commands), `src/server.c` (the socket), `src/logic.c` (the pure parts, unit-tested).
 
 Finding the functions and data structures behind a feature is most of the work. The process
 that has worked so far, with the scripts: [docs/REVERSE-ENGINEERING.md](docs/REVERSE-ENGINEERING.md).

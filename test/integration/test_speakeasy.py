@@ -145,7 +145,7 @@ def _(f):
     for arg, want in (("3", 3), ("prev", 2), ("1", 1), ("4", 4), ("next", 1), ("2", 2)):
         r, ok, j = f.c.ok("qlink bank " + arg)
         check(ok and j == {"bank": want}, "qlink bank %s -> %d: %s" % (arg, want, r))
-    check("BANK 2" in f.logged().splitlines()[-1] or wait(lambda: f.logged().strip().endswith("BANK 2")), "the app agrees: bank 2")
+    check(wait(lambda: [l for l in f.logged().splitlines() if l.startswith("BANK")][-1] == "BANK 2"), "the app agrees: bank 2")
     r, ok, _ = f.c.ok("qlink bank 5")
     check(not ok, "qlink bank 5 is refused: %s" % r)
 

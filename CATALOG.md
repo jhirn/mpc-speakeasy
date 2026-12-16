@@ -2,7 +2,7 @@
 
 What Speakeasy can do, how, and on which builds. Three lists:
 
-1. **[Working today](#1-working-today),** in MPC Sidekick's `addin/panel.c`, moving here.
+1. **[Working today](#1-working-today):** in `src/`, ported from MPC Sidekick's add-in.
 2. **[Being worked out](#2-being-worked-out).**
 3. **[From other add-ons](#3-from-other-add-ons):** what we plan to take over from other add-ons,
    so they can become clients.
@@ -10,8 +10,8 @@ What Speakeasy can do, how, and on which builds. Three lists:
 Plus what's **[out of scope](#4-out-of-scope-official-routes-exist)** because an official route
 exists.
 
-Evidence tags: **[dv]** verified on our device (Live III, MPC OS 3.11), **[xv]** verified by
-another project (credited), **[p0]** not verified yet.
+Evidence tags: **[dv]** verified on our device (Live III, MPC OS 3.11, in Sidekick's add-in), **[ci]** verified by this
+repository's tests, **[xv]** verified by another project (credited), **[p0]** not verified yet.
 
 Addresses are the MPC binary's for build `20261129170449` (MPC OS 3.11): the virtual address in
 the running app, with the Ghidra address (+0x100000) in brackets.
@@ -68,7 +68,8 @@ trampoline runs the original 4 instructions (an `adrp` rewritten as a literal lo
 | Per-build gate: `/etc/version`, product code (`/proc/device-tree/inmusic,product-code`), and the expected instruction words at each address | [dv] |
 | Cache maintenance after patching (`dc cvau` / `ic ivau`; no compiler-rt in the MPC) | [dv] |
 | Never `scp` over a loaded library: replace it by rename (overwriting crashes the MPC) | [dv] |
-| Status out (JSON, about once a second and at once on a change) and commands in (a file, sequence-numbered) under `/dev/shm`. To become the socket. | [dv] |
+| The local socket: commands in, replies and subscribed events out ([docs/PROTOCOL.md](docs/PROTOCOL.md)). Hooks only append events to a ring; the server thread sends them, so MPC's threads never wait on a client. | [ci] |
+| Only the wrapped libc calls are exported (built with hidden visibility), so no internal name stands in for one of MPC's | [ci] |
 
 ---
 
