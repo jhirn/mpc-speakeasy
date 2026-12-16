@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/speakeasy.svg" alt="MIDI controllers drinking at a speakeasy bar, a scowling bartender, and a back bar stocked with hooks, trampolines and memory addresses"></p>
+<p align="center"><img src="docs/speakeasy.svg" alt="A smoky back-room bar at night: MIDI controllers in fedoras leaning on the bar, a gaunt bartender in dark glasses, and a back bar stocked with hooks, trampolines and memory addresses"></p>
 
 # MPC Speakeasy
 
