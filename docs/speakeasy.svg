@@ -138,68 +138,67 @@
     <text x="52" y="142" text-anchor="middle" font-size="6.5" fill="#c9a25c" opacity="0.7">one build only</text>
   </g>
 
-  <!-- the back bar, running parallel to the counter -->
-  <g transform="translate(450 34) skewY(-6.05) translate(-450 0)">
+  <!-- the back bar, in perspective: the left end is nearer, so taller; its lines meet the
+       counter's vanishing point off to the right -->
+  <g>
   <!-- the back bar -->
   <g>
-    <rect x="40" y="150" width="820" height="12" fill="#3a1e0f"/>
-    <rect x="40" y="290" width="820" height="12" fill="#3a1e0f"/>
-    <rect x="40" y="420" width="820" height="12" fill="#3a1e0f"/>
-    <rect x="40" y="150" width="820" height="282" fill="url(#pool)" opacity="0.6"/>
+    <path d="M40 150.0L860 230.6L860 238.4L40 162.0z" fill="#3a1e0f"/>
+    <path d="M40 290.0L860 322.0L860 329.8L40 302.0z" fill="#3a1e0f"/>
+    <path d="M40 420.0L860 406.8L860 414.6L40 432.0z" fill="#3a1e0f"/>
+    <path d="M40 150.0L860 230.6L860 414.6L40 432.0z" fill="url(#pool)" opacity="0.6"/>
   </g>
   <!-- bottles: dark glass, labels barely readable -->
   <g font-family="Georgia, serif" text-anchor="middle">
-    <g transform="translate(70 40)" opacity="0.92">
+    <g transform="translate(70 47.2) scale(0.979)" opacity="0.92">
       <path d="M14 0h12v34q12 8 12 26v50H2V60q0-18 12-26z" fill="#13241a"/><rect x="6" y="66" width="28" height="30" fill="#6f6248"/><text x="20" y="85" font-size="10" fill="#1a120b" font-weight="700">XXX</text>
       <path d="M4 58h4v50H4z" fill="#ffcf8a" opacity="0.35"/>
     </g>
-    <g transform="translate(120 60)" opacity="0.92">
+    <g transform="translate(120 73.6) scale(0.958)" opacity="0.92">
       <circle cx="26" cy="64" r="26" fill="#3a0d12"/><rect x="18" y="20" width="16" height="22" fill="#3a0d12"/><rect x="8" y="56" width="36" height="18" fill="#6f6248"/><text x="26" y="69" font-size="8" fill="#1a120b">HOOK</text>
       <ellipse cx="14" cy="58" rx="3" ry="12" fill="#ffcf8a" opacity="0.35"/>
     </g>
-    <g transform="translate(180 30)" opacity="0.92">
+    <g transform="translate(180 53.9) scale(0.932)" opacity="0.92">
       <path d="M16 0h10v40q14 12 14 30v50H2V70q0-18 14-30z" fill="#2a1a08"/><rect x="5" y="80" width="32" height="28" fill="#6f6248"/><text x="21" y="92" font-size="6.5" fill="#1a120b">BOOTLEG</text><text x="21" y="102" font-size="7" fill="#1a120b">MIDI</text>
       <path d="M5 70h4v50H5z" fill="#ffcf8a" opacity="0.4"/>
     </g>
-    <g transform="translate(236 56)" opacity="0.92">
+    <g transform="translate(236 85.8) scale(0.908)" opacity="0.92">
       <rect x="4" y="24" width="44" height="70" fill="#201810"/><rect x="18" y="4" width="16" height="22" fill="#201810"/><circle cx="26" cy="2" r="7" fill="#5c4630"/><rect x="8" y="48" width="36" height="26" fill="#111"/><text x="26" y="60" font-size="7" fill="#c9a25c">setMode()</text><text x="26" y="70" font-size="6" fill="#c9a25c">0x1e63960</text>
     </g>
-    <g transform="translate(300 34)" opacity="0.92">
+    <g transform="translate(300 75.3) scale(0.881)" opacity="0.92">
       <path d="M8 26q0-12 18-12h12q18 0 18 12v84H8z" fill="#2c241c"/><rect x="22" y="0" width="16" height="14" fill="#1a140e"/><text x="32" y="72" font-size="20" fill="#6f6248" font-weight="700">XXX</text><text x="32" y="90" font-size="7" fill="#6f6248">LD_PRELOAD</text>
     </g>
-    <g transform="translate(372 40)" opacity="0.9">
+    <g transform="translate(372 91.0) scale(0.851)" opacity="0.9">
       <path d="M14 0h12v34q12 8 12 26v50H2V60q0-18 12-26z" fill="#17202e"/><rect x="5" y="66" width="30" height="30" fill="#6f6248"/><text x="20" y="80" font-size="6" fill="#1a120b">TRAMPO-</text><text x="20" y="89" font-size="6" fill="#1a120b">LINE</text>
     </g>
-    <g transform="translate(560 44)" opacity="0.9">
+    <g transform="translate(560 121.3) scale(0.771)" opacity="0.9">
       <path d="M14 0h12v34q12 8 12 26v50H2V60q0-18 12-26z" fill="#2b0f2e"/><rect x="5" y="66" width="30" height="30" fill="#6f6248"/><text x="20" y="80" font-size="7" fill="#1a120b">LEARN</text><text x="20" y="90" font-size="6" fill="#1a120b">+0x53</text>
     </g>
-    <g transform="translate(612 50)" opacity="0.9">
+    <g transform="translate(612 133.3) scale(0.749)" opacity="0.9">
       <circle cx="28" cy="70" r="28" fill="#241608"/><rect x="20" y="24" width="16" height="24" fill="#241608"/><rect x="8" y="62" width="40" height="18" fill="#6f6248"/><text x="28" y="75" font-size="6.5" fill="#1a120b">0x14e2700</text>
     </g>
-    <g transform="translate(680 30)" opacity="0.9">
+    <g transform="translate(680 128.4) scale(0.720)" opacity="0.9">
       <path d="M16 0h10v40q14 12 14 30v50H2V70q0-18 14-30z" fill="#13241a"/><rect x="5" y="82" width="32" height="26" fill="#6f6248"/><text x="21" y="94" font-size="6.5" fill="#1a120b">PRIVATE</text><text x="21" y="103" font-size="6" fill="#1a120b">RESERVE</text>
     </g>
-    <g transform="translate(740 46)" opacity="0.9">
+    <g transform="translate(740 148.5) scale(0.695)" opacity="0.9">
       <path d="M14 0h12v34q12 8 12 26v50H2V60q0-18 12-26z" fill="#2a1a08"/><rect x="5" y="66" width="30" height="30" fill="#6f6248"/><text x="20" y="80" font-size="6.5" fill="#1a120b">EVDEV</text><text x="20" y="89" font-size="6" fill="#1a120b">TOUCH</text>
     </g>
-    <g transform="translate(800 40)" opacity="0.9">
+    <g transform="translate(800 153.0) scale(0.669)" opacity="0.9">
       <path d="M8 26q0-12 18-12h8q18 0 18 12v84H8z" fill="#201810"/><rect x="20" y="0" width="14" height="14" fill="#1a140e"/><text x="30" y="76" font-size="18" fill="#6f6248" font-weight="700">XX</text>
     </g>
     <!-- middle shelf: a row of short bottles, some with hex on them -->
-    <g transform="translate(60 196)" opacity="0.85">
-      <g><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#2a1a08"/><text x="16" y="66" font-size="7" fill="#6f6248">0x6C</text></g>
-      <g transform="translate(40 0)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#13241a"/><text x="16" y="66" font-size="7" fill="#6f6248">0x6D</text></g>
-      <g transform="translate(80 0)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#3a0d12"/><text x="16" y="66" font-size="7" fill="#6f6248">0x3B</text></g>
-      <g transform="translate(120 0)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#2a1a08"/><text x="16" y="66" font-size="7" fill="#6f6248">0x31</text></g>
-      <g transform="translate(170 18)"><rect width="80" height="74" fill="#120b07" stroke="#5c4630"/><text x="40" y="22" font-size="9" fill="#8a7a5c">VINTAGE</text><text x="40" y="40" font-size="11" fill="#8a7a5c">3.11</text><text x="40" y="58" font-size="7" fill="#8a7a5c">20261129170449</text></g>
-      <g transform="translate(560 0)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#17202e"/><text x="16" y="66" font-size="7" fill="#6f6248">ADD</text></g>
-      <g transform="translate(600 0)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#2b0f2e"/><text x="16" y="66" font-size="6" fill="#6f6248">RANGE</text></g>
-      <g transform="translate(640 0)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#13241a"/><text x="16" y="66" font-size="6" fill="#6f6248">GHIDRA</text></g>
-      <g transform="translate(690 0)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#3a0d12"/><text x="16" y="66" font-size="6" fill="#6f6248">+0x160</text></g>
-      <g transform="translate(740 0)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#2a1a08"/><text x="16" y="66" font-size="6" fill="#6f6248">SHIFT</text></g>
-    </g>
+      <g opacity="0.85" transform="translate(60 199.2) scale(0.983)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#2a1a08"/><text x="16" y="66" font-size="7" fill="#6f6248">0x6C</text></g>
+      <g opacity="0.85" transform="translate(100 202.3) scale(0.966)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#13241a"/><text x="16" y="66" font-size="7" fill="#6f6248">0x6D</text></g>
+      <g opacity="0.85" transform="translate(140 205.5) scale(0.949)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#3a0d12"/><text x="16" y="66" font-size="7" fill="#6f6248">0x3B</text></g>
+      <g opacity="0.85" transform="translate(180 208.6) scale(0.932)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#2a1a08"/><text x="16" y="66" font-size="7" fill="#6f6248">0x31</text></g>
+      <g opacity="0.85" transform="translate(230 228.9) scale(0.911)"><rect width="80" height="74" fill="#120b07" stroke="#5c4630"/><text x="40" y="22" font-size="9" fill="#8a7a5c">VINTAGE</text><text x="40" y="40" font-size="11" fill="#8a7a5c">3.11</text><text x="40" y="58" font-size="7" fill="#8a7a5c">20261129170449</text></g>
+      <g opacity="0.85" transform="translate(620 243.3) scale(0.746)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#17202e"/><text x="16" y="66" font-size="7" fill="#6f6248">ADD</text></g>
+      <g opacity="0.85" transform="translate(660 246.4) scale(0.729)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#2b0f2e"/><text x="16" y="66" font-size="6" fill="#6f6248">RANGE</text></g>
+      <g opacity="0.85" transform="translate(700 249.6) scale(0.712)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#13241a"/><text x="16" y="66" font-size="6" fill="#6f6248">GHIDRA</text></g>
+      <g opacity="0.85" transform="translate(750 253.5) scale(0.691)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#3a0d12"/><text x="16" y="66" font-size="6" fill="#6f6248">+0x160</text></g>
+      <g opacity="0.85" transform="translate(800 257.5) scale(0.669)"><path d="M10 0h12v22q10 6 10 18v52H0V40q0-12 10-18z" fill="#2a1a08"/><text x="16" y="66" font-size="6" fill="#6f6248">SHIFT</text></g>
     <!-- bottom shelf: dusty jugs and glasses upside down -->
-    <g transform="translate(70 344)" opacity="0.75" fill="#1c120b">
+    <g transform="translate(70 350.1) scale(0.839)" opacity="0.75" fill="#1c120b">
       <path d="M0 20q0-14 20-14h10q20 0 20 14v56H0z"/><path d="M70 30q0-10 16-10h8q16 0 16 10v46H70z"/>
       <path d="M560 10h36l-4 66h-28zM606 10h36l-4 66h-28zM652 10h36l-4 66h-28zM698 10h36l-4 66h-28z" fill="#3a2a1c" opacity="0.6"/>
     </g>
