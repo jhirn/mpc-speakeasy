@@ -220,25 +220,11 @@
   <path d="M884 0v900" stroke="#ffb35c" stroke-opacity="0.12" stroke-width="2"/>
   <path d="M852 0v900" stroke="#000" stroke-opacity="0.7" stroke-width="3"/>
 
-  <!-- the bartender: the runtime itself. Big, calm, behind the bar and in line with it, filling
-       the MPC's glass from the private reserve. Keeps the books per build; the keys are on the bar. -->
-  <g id="bartender" transform="translate(-90 14)">
-    <!-- three-quarters along the bar, toward the MPC: the near shoulder lower, the far one higher -->
-    <!-- charcoal shirt -->
-    <path d="M716 390Q790 366 866 372Q906 392 900 470L894 680H708L702 470Q690 410 716 390z" fill="#2c2a2f"/>
-    <path d="M866 372Q906 392 900 470L894 680H840L848 470Q854 400 866 372z" fill="#000" opacity="0.35"/>
-    <path d="M716 390Q690 410 702 470L708 680" stroke="#ffb35c" stroke-opacity="0.45" stroke-width="3" fill="none"/>
-    <path d="M716 390Q790 366 866 372" stroke="#ffb35c" stroke-opacity="0.25" stroke-width="2" fill="none"/>
-    <!-- the placket, turned with him -->
-    <path d="M802 382q-4 140-6 298" stroke="#1a191d" stroke-width="3" fill="none"/>
-    <g fill="#5a5660"><circle cx="801" cy="400" r="2.5"/><circle cx="800" cy="440" r="2.5"/><circle cx="799" cy="480" r="2.5"/><circle cx="798" cy="520" r="2.5"/></g>
-    <!-- leather suspenders -->
-    <path d="M750 382q6 140 4 298M850 374q-6 140-4 306" stroke="#6a4426" stroke-width="9" fill="none"/>
-    <path d="M750 382q6 140 4 298" stroke="#c98a4a" stroke-opacity="0.35" stroke-width="2" fill="none" transform="translate(-4 0)"/>
-    <!-- a short neck, an open collar -->
-    <path d="M780 334h44v40h-44z" fill="#1d120e"/>
-    <path d="M770 368l26 16 6-10 6 10 26-16-8-10-24 12-24-12z" fill="#3a383e"/>
-    <g transform="translate(0 24)">
+  <!-- the bartender: the runtime itself. He stands square across the bar from the regulars
+       (so we see him three-quarters), pouring the private reserve into the MPC's glass. -->
+  <g id="bartender" transform="translate(712 362)">
+<g><path d="M67.6 44.0L87.6 140.0" stroke="#141317" stroke-width="37" stroke-linecap="round"/><path d="M67.6 44.0L87.6 140.0" stroke="#312f37" stroke-width="32" stroke-linecap="round"/><path d="M87.6 140.0L53.6 202.0" stroke="#141317" stroke-width="27" stroke-linecap="round"/><path d="M87.6 140.0L53.6 202.0" stroke="#2a1b16" stroke-width="22" stroke-linecap="round"/><path d="M33.6 206.0q20-12 44 0q-4 8-44 6z" fill="#2a1b16" stroke="#141317" stroke-width="2"/><path d="M-73.6 34Q-29.6 2 73.6 30Q94.3 50 86.3 130L74.3 320L-72.3 320L-84.3 134Q-92.3 54 -73.6 34z" fill="#3c3a43" stroke="#141317" stroke-width="3"/><path d="M21.8 20Q73.6 24 73.6 30Q94.3 50 86.3 130L74.3 320L25.8 320z" fill="#312f37"/><path d="M-73.6 34Q-92.3 54 -84.3 134L-72.3 320" stroke="#ffb35c" stroke-opacity="0.5" stroke-width="3" fill="none"/><path d="M-29.6 38L-30.6 320" stroke="#141317" stroke-width="3"/><circle cx="-29.6" cy="60" r="2.6" fill="#77737e"/><circle cx="-29.8" cy="102" r="2.6" fill="#77737e"/><circle cx="-30.0" cy="144" r="2.6" fill="#77737e"/><circle cx="-30.2" cy="186" r="2.6" fill="#77737e"/><circle cx="-30.4" cy="228" r="2.6" fill="#77737e"/><circle cx="-30.6" cy="270" r="2.6" fill="#77737e"/><path d="M-59.4 28L-57.3 320" stroke="#6a4426" stroke-width="9"/><path d="M4.9 28L4.4 320" stroke="#6a4426" stroke-width="7"/><path d="M-63.4 28L-61.3 320" stroke="#c98a4a" stroke-opacity="0.4" stroke-width="2"/><path d="M-19.6 -16h36l4 40h-44z" fill="#1d120e" transform="translate(-28 0)"/><path d="M-59.6 20l30 20 26-22-6-11-20 15-24-14z" fill="#4c4a53" stroke="#141317" stroke-width="1.5"/>
+      <g transform="translate(-824.6 -314)">    <g>
     <!-- head, three-quarters to his right (our left), eyes down on the pour -->
     <path d="M744 236q2-70 56-74q54 4 58 74v28q-4 56-58 64q-54-8-56-64z" fill="#2a1b16"/>
     <path d="M744 236q2-70 56-74q54 4 58 74v28q-4 56-58 64q-54-8-56-64z" fill="url(#faceShade)"/>
@@ -259,22 +245,10 @@
     <!-- lamp light on the near cheek, the shoulder -->
     <path d="M744 240q0-50 30-70" stroke="#ffb35c" stroke-opacity="0.45" stroke-width="3" fill="none"/>
     </g>
-    <!-- the pouring arm: rolled sleeve, garter, the private reserve tipped over the MPC's glass -->
-    <path d="M708 398q-50 8-62 50" stroke="#2c2a2f" stroke-width="36" stroke-linecap="round" fill="none"/>
-    <path d="M690 390q-40 12-56 50" stroke="#ffb35c" stroke-opacity="0.4" stroke-width="3" fill="none"/>
-    <path d="M640 438q4 14 14 18" stroke="#1a191d" stroke-width="5" fill="none"/>
-    <path d="M650 450q22 6 42-2" stroke="#2a1b16" stroke-width="26" stroke-linecap="round" fill="none"/>
-    <g transform="translate(752 490) rotate(143)">
-      <path d="M14 0h14v30q14 8 14 26v74H0V56q0-18 14-26z" fill="#241608"/>
-      <rect x="4" y="74" width="34" height="34" fill="#6f6248"/>
-      <text x="21" y="88" text-anchor="middle" font-size="6.5" fill="#1a120b">PRIVATE</text>
-      <text x="21" y="97" text-anchor="middle" font-size="6.5" fill="#1a120b">RESERVE</text>
-      <text x="21" y="105" text-anchor="middle" font-size="5" fill="#1a120b">0x14e2700</text>
-    </g>
-    <circle cx="694" cy="448" r="14" fill="#2a1b16"/>
-    <path d="M735 504q3 26 1 52" stroke="#c87a2a" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
-    <!-- the other arm, coming down to the ledger -->
-    <path d="M862 392q34 34 22 110" stroke="#2c2a2f" stroke-width="36" stroke-linecap="round" fill="none"/>
+</g><path d="M-65.6 46.0L-126.5 116.3" stroke="#141317" stroke-width="39" stroke-linecap="round"/><path d="M-65.6 46.0L-126.5 116.3" stroke="#3c3a43" stroke-width="34" stroke-linecap="round"/><path d="M-76.9 36.2L-137.8 106.4" stroke="#ffb35c" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/><path d="M-126.5 116.3L-115.3 115.5" stroke="#141317" stroke-width="36" stroke-linecap="round"/><path d="M-126.5 116.3L-115.3 115.5" stroke="#3c3a43" stroke-width="31" stroke-linecap="round"/><path d="M-115.3 115.5L-70.5 112.5" stroke="#141317" stroke-width="28" stroke-linecap="round"/><path d="M-115.3 115.5L-70.5 112.5" stroke="#2a1b16" stroke-width="23" stroke-linecap="round"/><path d="M-115.9 106.0L-71.1 103.0" stroke="#ffb35c" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(-69.0 79.0) rotate(23.9)"><path d="M22 29q14 2 16 16v18q-2 12-16 12z" fill="#2a1b16" stroke="#141317" stroke-width="2"/><path d="M-21 0h42v68q0 16-13 22v23h-16v-23q-13-6-13-22z" fill="#3a2410" stroke="#141317" stroke-width="2"/>
+      <rect x="-17" y="11" width="34" height="25" fill="#8a7a5c"/>
+      <text x="0" y="23" text-anchor="middle" font-size="6" font-family="Georgia, serif" fill="#1a120b" transform="rotate(180 0 20)">PRIVATE</text>
+      <path d="M-18 3v66" stroke="#ffb35c" stroke-opacity="0.5" stroke-width="2.5"/><rect x="-25" y="31" width="50" height="9" rx="4.5" fill="#2a1b16" stroke="#141317" stroke-width="1.6"/><rect x="-25" y="40" width="50" height="9" rx="4.5" fill="#3a2620" stroke="#141317" stroke-width="1.6"/><rect x="-25" y="49" width="50" height="9" rx="4.5" fill="#2a1b16" stroke="#141317" stroke-width="1.6"/><rect x="-25" y="58" width="50" height="9" rx="4.5" fill="#3a2620" stroke="#141317" stroke-width="1.6"/><path d="M-25 31v36" stroke="#ffb35c" stroke-opacity="0.45" stroke-width="2.5"/><path d="M24 65q-6 16-26 18" stroke="#141317" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M24 65q-6 16-26 18" stroke="#2a1b16" stroke-width="8" stroke-linecap="round" fill="none"/></g><path d="M-115.0 183.0q-2 22 0 44" stroke="#d08a36" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9"/></g>
   </g>
 
   <!-- the bar counter, running off past the window -->
@@ -311,13 +285,12 @@
       <text x="74" y="8">0x14e2700 ✓</text><text x="74" y="16">0x1e28480 ✓</text>
     </g>
   </g>
-  <path d="M794 516q-2 30-10 48" stroke="#2a1b16" stroke-width="24" stroke-linecap="round" fill="none"/>
   <g transform="translate(940 556) rotate(-6)" stroke="#b89448" stroke-width="2.5" fill="none" stroke-linecap="round">
     <ellipse cx="0" cy="0" rx="10" ry="4"/>
     <path d="M6 2l18 4M18 5l1 4M22 6l1 4"/><path d="M-4 3l-16 6M-14 7l-1 4M-18 8l-1 4"/><path d="M2 4l4 12M4 12l4 0"/>
   </g>
   <!-- the glass he's filling -->
-  <g transform="translate(626 560)"><path d="M0 0h34l-4 40H4z" fill="#d9c7a6" opacity="0.2" stroke="#d9c7a6" stroke-opacity="0.5" stroke-width="2"/><path d="M3 18h28l-2 20H5z" fill="#c87a2a" opacity="0.8"/></g>
+  <g transform="translate(580 563)"><path d="M0 0h34l-4 40H4z" fill="#d9c7a6" opacity="0.2" stroke="#d9c7a6" stroke-opacity="0.5" stroke-width="2"/><path d="M3 18h28l-2 20H5z" fill="#c87a2a" opacity="0.8"/></g>
 
   <!-- the regulars, sideways on their stools. The MPC waits on its refill; the Twister has turned
        round to face it; the OXI is done for the night. -->
@@ -330,7 +303,7 @@
     <path d="M-10 -10L62 -4L58 150" stroke="#3a332b" stroke-width="32" stroke-linejoin="round" fill="none"/>
     <path d="M44 146q26 2 40 12q-22 8-48 2z" fill="#0a0807"/>
     <path d="M77 -4L73 150" stroke="#ffb35c" stroke-opacity="0.35" stroke-width="3"/>
-    <path d="M78 -178Q139.23076923076923 -101.53846153846155 161.23076923076923 -135.53846153846155" stroke="#3a332b" stroke-width="22" stroke-linecap="round" fill="none" transform="rotate(4.8 0 -12)"/>
+    <path d="M78 -178Q106.2 -102.3 128.2 -136.3" stroke="#3a332b" stroke-width="22" stroke-linecap="round" fill="none" transform="rotate(4.8 0 -12)"/>
     <g transform="rotate(8 0 -12)">
       <path d="M-34 -12L-34 -222L-2 -230L-2 -20z" fill="#0b0b0e"/>
       <g transform="translate(-2 -230) matrix(0.42 0.06 0 0.913 0 0)">
@@ -340,7 +313,7 @@
       <g transform="translate(-34 -232)"><path d="M14 8q6-32 44-34q38 2 44 32z" fill="#0d0b0a"/><path d="M-8 10q66-18 132 0q-66 12-132 0z" fill="#0d0b0a"/><path d="M18 -2q40-6 80 0" stroke="#3a0d12" stroke-width="7"/></g>
     </g>
     
-    <circle cx="169.23076923076923" cy="-141.53846153846155" r="12" fill="#d9d0c0"/>
+    <circle cx="136.2" cy="-142.3" r="12" fill="#d9d0c0"/>
   </g>
   <g id="twister" transform="translate(1010 690) scale(-1.15 1.15)">
     <rect x="-5" y="4" width="10" height="900" fill="#0a0604"/>
