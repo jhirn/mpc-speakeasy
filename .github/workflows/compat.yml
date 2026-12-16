@@ -1,0 +1,105 @@
+# Speakeasy inside Akai's real MPC firmware, under QEngine, with open-mpc/mpc-compat-tests' harness (compat/run.sh,
+# compat/speakeasy_scenarios.py): installed with its own install.sh, MPC's functions hooked on MPC OS 3.11, observe-only elsewhere,
+# removed cleanly.
+#
+# NOT RUN YET. It needs what the harness's own workflow needs:
+#   * the FIRMWARE_TOKEN secret, in an environment named "firmware": a token that can read the private firmware release named in
+#     the harness's machines.json (open-mpc/mpc-firmware, tag "images"). Akai's images are never in this repository, a cache or an
+#     artifact.
+#   * hours of runner time: each machine boots the firmware under emulation (no KVM on hosted runners).
+# Started by hand, and nightly once it has passed by hand.
+name: compat
+
+on:
+  workflow_dispatch:
+    inputs:
+      machines:
+        description: "Harness instances (space separated)"
+        default: "mpc-g2-3110 mpc-g2-3101"
+
+permissions:
+  contents: read
+
+env:
+  HARNESS_REF: a2c3e2c5be9171b1dfa221ec9548de6fc7b6cf7b   # open-mpc/mpc-compat-tests, the commit these scenarios were written against
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q clang lld
+      - uses: jdx/mise-action@v2
+      - run: mise run release
+      - uses: actions/upload-artifact@v4
+        with: { name: speakeasy-zip, path: dist/*.zip, retention-days: 3 }
+
+  machine:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: firmware
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        instance: [mpc-g2-3110, mpc-g2-3101]
+    env:
+      COMPAT: ${{ github.workspace }}/mpc-compat-tests
+      PM: ${{ github.workspace }}/plugin-manager
+      MPC_VST: ${{ github.workspace }}/mpc-vst-plugins
+      QENGINE: ${{ github.workspace }}/QEngine
+      FIRMWARE_DIR: /tmp/pm-firmware
+    steps:
+      - name: Skip machines not asked for
+        id: want
+        run: case " ${{ inputs.machines }} " in *" ${{ matrix.instance }} "*) echo "run=1" >> "$GITHUB_OUTPUT";; esac
+      - if: steps.want.outputs.run == '1'
+        uses: actions/checkout@v4
+      - if: steps.want.outputs.run == '1'
+        name: The harness and what it builds on (its target.json's refs)
+        run: |
+          git clone -q https://github.com/open-mpc/mpc-compat-tests "$COMPAT" && git -C "$COMPAT" checkout -q "$HARNESS_REF"
+          t() { python3 -c "import json;print(json.load(open('$COMPAT/target.json'))['$1'])"; }
+          clone() { git clone -q --filter=blob:none "https://github.com/${1%@*}" "$2" && git -C "$2" checkout -q "${1#*@}"; }
+          clone "$(t plugin_manager)" "$PM"; clone "$(t mpc_vst)" "$MPC_VST"; clone "Peyton-C/QEngine@$(t qengine)" "$QENGINE"
+          mkdir -p "$FIRMWARE_DIR"
+      - if: steps.want.outputs.run == '1'
+        uses: docker/setup-qemu-action@v3
+        with: { platforms: "arm64,arm" }
+      - if: steps.want.outputs.run == '1'
+        name: Firmware (private; checked against the harness's sha256)
+        env:
+          GH_TOKEN: ${{ secrets.FIRMWARE_TOKEN }}
+        run: |
+          read -r repo image sha <<<"$(python3 - <<'PY'
+          import json, os
+          m = json.load(open(os.environ["COMPAT"] + "/machines.json"))
+          e = next(x for x in m["machines"] if x["instance"] == "${{ matrix.instance }}")
+          print(m["firmware_repo"], e["image"], e["sha256"])
+          PY
+          )"
+          gh release download images --repo "$repo" --pattern "$image" --dir "$FIRMWARE_DIR"
+          echo "$sha  $FIRMWARE_DIR/$image" | sha256sum -c -
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          echo "CODE=$(python3 -c "import json;print(next(x['code'] for x in json.load(open('$COMPAT/machines.json'))['machines'] if x['instance']=='${{ matrix.instance }}'))")" >> "$GITHUB_ENV"
+      - if: steps.want.outputs.run == '1'
+        name: Emulator host, instance, the harness's build
+        run: |
+          docker build -q -t pm-emu-host "$COMPAT/emu"
+          "$COMPAT/emu/qe" scripts/build_scripts/new_instance.sh --name "${{ matrix.instance }}" --product-code "$CODE" --firmware "$FIRMWARE_DIR/$IMAGE"
+          "$COMPAT/emu/build.sh"
+      - if: steps.want.outputs.run == '1'
+        uses: actions/download-artifact@v4
+        with: { name: speakeasy-zip, path: dist }
+      - if: steps.want.outputs.run == '1'
+        name: Speakeasy's scenarios
+        run: compat/run.sh -i "${{ matrix.instance }}"
+      - if: always() && steps.want.outputs.run == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: compat-${{ matrix.instance }}
+          path: |
+            mpc-compat-tests/emu/results/${{ matrix.instance }}/**/summary.json
+            mpc-compat-tests/emu/results/${{ matrix.instance }}/**/*.txt
+            mpc-compat-tests/emu/results/${{ matrix.instance }}/**/*.png
+          retention-days: 30

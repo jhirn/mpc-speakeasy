@@ -1,0 +1,6 @@
+ADDIN_ID=speakeasy
+ADDIN_NAME="MPC Speakeasy"
+ADDIN_SO=speakeasy.so
+ADDIN_CONF=speakeasy.conf
+ADDIN_FILES="speakeasy LICENSE"
+ADDIN_DONE="Speakeasy listens on /run/speakeasy.sock once the MPC app is running. Try: /data/mpc-addins/speakeasy/speakeasy status"

@@ -1,0 +1,42 @@
+# Every push and pull request: build for the MPC, the unit and Go tests, the integration tests (speakeasy.so preloaded into a
+# fake MPC on Linux), and the release zip as the Open MPC catalog checks it. The emulator tests are compat.yml.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilers (clang and lld for the MPC, gcc for the host)
+        run: sudo apt-get update -q && sudo apt-get install -y -q clang lld
+      - uses: jdx/mise-action@v2
+      - name: Build (aarch64)
+        run: mise run build
+      - name: Unit tests
+        run: mise run test:unit
+      - name: Go client tests
+        run: mise run test:go
+      - name: Integration tests (fake MPC, Linux)
+        run: mise run test:integration
+      - name: Vet and format
+        run: |
+          go vet -C client ./...
+          test -z "$(gofmt -l client)" || { gofmt -l client; exit 1; }
+      - name: Release zip, checked as the catalog checks it
+        run: mise run release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: speakeasy-${{ github.sha }}
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS
+          retention-days: 14

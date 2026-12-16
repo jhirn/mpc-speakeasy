@@ -1,0 +1,124 @@
+#  mpc-speakeasy tasks: `mise tasks` to list, `mise run <task>` to run.
+#  Personal settings go in mise.local.toml (gitignored): MPC_HOST = "root@<mpc's address>".
+
+[tools]
+go = "1.24"
+python = "3.12"
+
+[env]
+MPC_HOST = "root@mpc-host-not-set.see-mise.local.toml"
+MPC_ADDIN_DIR = "/data/mpc-addins/speakeasy"
+SPEAKEASY_REPO = "jhirn/mpc-speakeasy"
+
+# ------------------------------------------------------------------ build ---
+
+[tasks.build]
+description = "Build the add-in (speakeasy.so) and the client (speakeasy) for the MPC into dist/"
+depends = ["build:so", "build:cli"]
+
+[tasks."build:so"]
+description = "Cross-compile speakeasy.so for the MPC (aarch64 Linux): no sysroot needed"
+sources = ["src/*.c", "src/*.h", "VERSION"]
+outputs = ["dist/speakeasy.so"]
+run = '''
+set -eu
+mkdir -p dist build/aarch64
+for f in src/*.c; do
+  clang --target=aarch64-linux-gnu -ffreestanding -fPIC -fvisibility=hidden -fno-stack-protector -O2 -Wall -Wextra -Werror \
+    -DVERSION="\"$(cat VERSION)\"" -c "$f" -o "build/aarch64/$(basename "$f" .c).o"
+done
+if command -v ld.lld >/dev/null; then LLD=ld.lld
+else
+  SYSROOT=$(rustc --print sysroot)
+  export DYLD_LIBRARY_PATH="$SYSROOT/lib"
+  LLD="$(find "$SYSROOT/lib/rustlib" -name rust-lld | head -n 1) -flavor gnu"
+fi
+$LLD -shared -soname speakeasy.so -z now -o dist/speakeasy.so build/aarch64/*.o
+echo "built dist/speakeasy.so ($(cat VERSION))"
+'''
+
+[tasks."build:cli"]
+description = "Cross-compile the speakeasy client for the MPC (linux/arm64, static)"
+sources = ["client/**/*.go", "client/go.mod", "VERSION"]
+outputs = ["dist/speakeasy"]
+run = '''
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -C client -trimpath \
+  -ldflags "-s -w -X main.version=$(cat VERSION)" -o "$PWD/dist/speakeasy" ./cmd/speakeasy
+echo "built dist/speakeasy"
+'''
+
+# ------------------------------------------------------------------- test ---
+
+[tasks.test]
+description = "Everything that runs without an MPC: unit tests (any host), Go tests; integration on Linux"
+depends = ["test:unit", "test:go"]
+run = "if [ \"$(uname -s)\" = Linux ]; then mise run test:integration; else echo 'test:integration runs on Linux (CI)'; fi"
+
+[tasks."test:unit"]
+description = "The pure logic (MIDI scanning, modes, tiles, buttons, banks) on this computer"
+run = '''
+set -eu
+mkdir -p build
+cc -std=c11 -Wall -Wextra -Werror -ffreestanding -fno-builtin -o build/test_logic test/unit/test_logic.c src/logic.c
+./build/test_logic
+'''
+
+[tasks."test:go"]
+description = "The Go client's tests"
+run = "go test -C client ./..."
+
+[tasks."test:integration"]
+description = "Linux only: speakeasy.so preloaded into a fake MPC with a fake panel, driven over its socket"
+run = '''
+set -eu
+mkdir -p build/host
+cc -shared -fPIC -fvisibility=hidden -O1 -Wall -Wextra -Werror -ffreestanding -fno-builtin -DSPEAKEASY_TEST_HOOKS -DVERSION='"test"' \
+  -o build/host/speakeasy.so src/*.c -ldl -lpthread
+cc -O1 -Wall -Wextra -Werror -o build/host/MPC test/integration/fake_mpc.c -lpthread
+python3 test/integration/test_speakeasy.py build/host
+'''
+
+[tasks.lint]
+description = "Formatting and vet"
+run = [
+  "clang-format --dry-run --Werror src/*.c src/*.h test/unit/*.c test/integration/*.c",
+  "go vet -C client ./...",
+  "test -z \"$(gofmt -l client)\" || { gofmt -l client; exit 1; }",
+]
+
+[tasks.ci]
+description = "What CI runs (without the emulator)"
+depends = ["build", "test"]
+
+# ---------------------------------------------------------------- release ---
+
+[tasks.dist]
+description = "Assemble dist/addin/: the add-in folder, as the release zip holds it"
+depends = ["build"]
+run = '''
+set -eu
+D=dist/addin
+rm -rf "$D" && mkdir -p "$D"
+cp dist/speakeasy.so dist/speakeasy "$D/"
+cp addin/addin.manifest addin/speakeasy.conf LICENSE "$D/"
+ls -l "$D"
+'''
+
+[tasks.release]
+description = "Package dist/addin/ as the Open MPC add-in zip in dist/ and check it (catalog_check --catalog)"
+depends = ["dist"]
+run = '''
+set -eu
+O=$(tools/openmpc.sh)
+VERSION=$(cat VERSION)
+PKG=${VERSION%%-*}
+rm -f dist/*.zip
+python "$O/tools/release_addin.py" --dir dist/addin --version "$PKG" --repo "$SPEAKEASY_REPO" --license MIT \
+  --about "A shared runtime for MPC add-ins: front-panel buttons, touches and MPC's own functions (Q-Link mode, Learn, the step sequencer's bar) behind one local socket." \
+  --requires "MPC Live III, MPC OS 3.11 (build 20261129170449) for the direct functions. Addin Restore, so it comes back after a reboot." \
+  -o dist
+ZIP=$(ls dist/*-mpc-aarch64.zip)
+python "$O/tools/catalog_check.py" "$ZIP" --catalog --expect-id speakeasy --expect-repo "$SPEAKEASY_REPO"
+(cd dist && shasum -a 256 *.zip > SHA256SUMS)
+echo "$ZIP"
+'''

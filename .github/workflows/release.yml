@@ -1,0 +1,65 @@
+# A release, from a tag (v0.1.0): built here, never on a laptop, with build provenance attested for every artifact
+# (actions/attest-build-provenance: a signed statement, in Sigstore's public log, that this workflow at this commit built these
+# exact bytes). Anyone can check a file before installing it:
+#
+#   gh attestation verify MPC-Speakeasy-0.1.0-mpc-aarch64.zip --repo jhirn/mpc-speakeasy
+#
+# This is the Open MPC trust chain proposal's release side: reproducible inputs, attested outputs, and SHA256SUMS published with
+# the release for the catalog to pin.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "An existing tag to (re)build and attest, e.g. v0.1.0"
+        required: true
+
+permissions:
+  contents: write       # the GitHub release
+  id-token: write       # Sigstore signing for the attestation
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - name: The tag matches VERSION
+        run: |
+          tag="${{ inputs.tag || github.ref_name }}"
+          test "${tag#v}" = "$(cat VERSION)" || { echo "tag $tag, VERSION $(cat VERSION)"; exit 1; }
+      - name: Compilers
+        run: sudo apt-get update -q && sudo apt-get install -y -q clang lld
+      - uses: jdx/mise-action@v2
+      - name: Tests
+        run: |
+          mise run test:unit
+          mise run test:go
+          mise run test:integration
+      - name: Build and package
+        run: mise run release
+      - name: Attest the release zip and the binaries in it
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist/MPC-Speakeasy-*-mpc-aarch64.zip
+            dist/speakeasy.so
+            dist/speakeasy
+      - name: Verify the attestation, as a user would
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh attestation verify dist/MPC-Speakeasy-*-mpc-aarch64.zip --repo "${{ github.repository }}"
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${{ inputs.tag || github.ref_name }}"
+          notes=$(printf 'Built and attested by the release workflow: `gh attestation verify <file> --repo %s`.\n\nSHA-256:\n```\n%s\n```\n' \
+            "${{ github.repository }}" "$(cat dist/SHA256SUMS)")
+          if gh release view "$tag" >/dev/null 2>&1; then gh release upload "$tag" dist/*.zip dist/SHA256SUMS --clobber
+          else gh release create "$tag" dist/*.zip dist/SHA256SUMS --title "$tag" --notes "$notes" --prerelease; fi
