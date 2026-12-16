@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/speakeasy.svg" alt="A smoky back-room bar at night: MIDI controllers in fedoras leaning on the bar, a gaunt bartender in dark glasses, and a back bar stocked with hooks, trampolines and memory addresses"></p>
+<p align="center"><img src="docs/speakeasy.png" alt="A smoky back-room bar at night: a bartender pours from the private reserve for an MPC, a Midi Fighter Twister and an OXI E16 at the bar, under posters for free Q-Links and wanted private functions"></p>
 
 # MPC Speakeasy
 
