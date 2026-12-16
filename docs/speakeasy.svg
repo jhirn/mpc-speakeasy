@@ -138,6 +138,8 @@
     <text x="52" y="142" text-anchor="middle" font-size="6.5" fill="#c9a25c" opacity="0.7">one build only</text>
   </g>
 
+  <!-- the back bar, running parallel to the counter -->
+  <g transform="translate(450 34) skewY(-6.05) translate(-450 0)">
   <!-- the back bar -->
   <g>
     <rect x="40" y="150" width="820" height="12" fill="#3a1e0f"/>
@@ -202,6 +204,12 @@
       <path d="M560 10h36l-4 66h-28zM606 10h36l-4 66h-28zM652 10h36l-4 66h-28zM698 10h36l-4 66h-28z" fill="#3a2a1c" opacity="0.6"/>
     </g>
   </g>
+
+  </g>
+  <!-- the corner where the back bar meets the street wall -->
+  <path d="M858 0h28v900h-28z" fill="#1a0e07"/>
+  <path d="M884 0v900" stroke="#ffb35c" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M858 0v900" stroke="#000" stroke-opacity="0.6" stroke-width="3"/>
 
   <!-- the bartender: the runtime itself. Big, calm, behind the bar and in line with it, filling
        the MPC's glass from the private reserve. Keeps the books per build; the keys are on the bar. -->
@@ -306,6 +314,7 @@
     <path d="M-10 -10L62 -4L58 150" stroke="#3a332b" stroke-width="32" stroke-linejoin="round" fill="none"/>
     <path d="M44 146q26 2 40 12q-22 8-48 2z" fill="#0a0807"/>
     <path d="M77 -4L73 150" stroke="#ffb35c" stroke-opacity="0.35" stroke-width="3"/>
+    <path d="M78 -178Q139.23076923076923 -101.53846153846155 161.23076923076923 -135.53846153846155" stroke="#3a332b" stroke-width="22" stroke-linecap="round" fill="none" transform="rotate(4.8 0 -12)"/>
     <g transform="rotate(8 0 -12)">
       <path d="M-34 -12L-34 -222L-2 -230L-2 -20z" fill="#0b0b0e"/>
       <g transform="translate(-2 -230) matrix(0.42 0.06 0 0.913 0 0)">
@@ -314,7 +323,6 @@
       </g>
       <g transform="translate(-34 -232)"><path d="M14 8q6-32 44-34q38 2 44 32z" fill="#0d0b0a"/><path d="M-8 10q66-18 132 0q-66 12-132 0z" fill="#0d0b0a"/><path d="M18 -2q40-6 80 0" stroke="#3a0d12" stroke-width="7"/></g>
     </g>
-    <path d="M68 -132Q139.23076923076923 -101.53846153846155 161.23076923076923 -135.53846153846155" stroke="#3a332b" stroke-width="22" stroke-linecap="round" fill="none" transform="rotate(4.8 0 -12)"/>
     
     <circle cx="169.23076923076923" cy="-141.53846153846155" r="12" fill="#d9d0c0"/>
   </g>
@@ -327,6 +335,7 @@
     <path d="M-10 -10L62 -4L58 150" stroke="#3a332b" stroke-width="32" stroke-linejoin="round" fill="none"/>
     <path d="M44 146q26 2 40 12q-22 8-48 2z" fill="#0a0807"/>
     <path d="M77 -4L73 150" stroke="#ffb35c" stroke-opacity="0.35" stroke-width="3"/>
+    <path d="M78 -178Q65.65217391304348 -90.43478260869566 87.65217391304348 -124.43478260869566" stroke="#3a332b" stroke-width="22" stroke-linecap="round" fill="none" transform="rotate(3.6 0 -12)"/>
     <g transform="rotate(6 0 -12)">
       <path d="M-34 -12L-34 -222L-2 -230L-2 -20z" fill="#060607"/>
       <g transform="translate(-2 -230) matrix(0.42 0.06 0 0.913 0 0)">
@@ -335,7 +344,6 @@
       </g>
       <g transform="translate(-30 -232)"><path d="M14 8q6-28 40-30q34 2 40 28z" fill="#0d0b0a"/><path d="M-2 10q56-14 112 0q-56 9-112 0z" fill="#0d0b0a"/><path d="M18 0q36-5 72 0" stroke="#1f2a44" stroke-width="6"/></g>
     </g>
-    <path d="M68 -132Q65.65217391304348 -90.43478260869566 87.65217391304348 -124.43478260869566" stroke="#3a332b" stroke-width="22" stroke-linecap="round" fill="none" transform="rotate(3.6 0 -12)"/>
     <g transform="translate(78.65217391304348 -158.43478260869566)"><path d="M0 0h34l-3 40H3z" fill="#d9c7a6" opacity="0.22" stroke="#d9c7a6" stroke-opacity="0.55" stroke-width="2"/><path d="M2 19h30l-2 19H4z" fill="#c87a2a" opacity="0.85"/></g>
     <circle cx="95.65217391304348" cy="-130.43478260869566" r="12" fill="#d9d0c0"/>
   </g>
@@ -348,6 +356,7 @@
     <path d="M-10 -10L62 -4L58 150" stroke="#3a332b" stroke-width="32" stroke-linejoin="round" fill="none"/>
     <path d="M44 146q26 2 40 12q-22 8-48 2z" fill="#0a0807"/>
     <path d="M77 -4L73 150" stroke="#ffb35c" stroke-opacity="0.35" stroke-width="3"/>
+    <path d="M78 -178Q104.0 -62.0 126.0 -96.0" stroke="#3a332b" stroke-width="22" stroke-linecap="round" fill="none" transform="rotate(16.8 0 -12)"/>
     <g transform="rotate(28 0 -12)">
       <path d="M-34 -12L-34 -222L-2 -230L-2 -20z" fill="#5a5d63"/>
       <g transform="translate(-2 -230) matrix(0.42 0.06 0 0.913 0 0)">
@@ -356,7 +365,6 @@
       </g>
       <g transform="translate(-28 -228)"><path d="M2 8q6-22 44-22q34 0 44 18l20 6q-44 6-108-2z" fill="#1a1c20"/></g>
     </g>
-    <path d="M68 -132Q104.0 -62.0 126.0 -96.0" stroke="#3a332b" stroke-width="22" stroke-linecap="round" fill="none" transform="rotate(16.8 0 -12)"/>
     <g transform="translate(117.0 -130.0)"><path d="M0 0h34l-3 40H3z" fill="#d9c7a6" opacity="0.22" stroke="#d9c7a6" stroke-opacity="0.55" stroke-width="2"/><path d="M2 19h30l-2 19H4z" fill="#d9e6f0" opacity="0.4"/></g>
     <circle cx="134.0" cy="-102.0" r="12" fill="#d9d0c0"/>
   </g>
