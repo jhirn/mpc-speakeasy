@@ -225,19 +225,16 @@
   <g id="bartender" transform="translate(-90 14)">
     <!-- three-quarters along the bar, toward the MPC: the near shoulder lower, the far one higher -->
     <!-- charcoal shirt -->
-    <path d="M696 392Q790 360 884 374Q936 400 924 470L916 680H688L680 470Q666 412 696 392z" fill="#2c2a2f"/>
-    <path d="M884 374Q936 400 924 470L916 680H840L850 470Q860 400 884 374z" fill="#000" opacity="0.35"/>
-    <path d="M696 392Q666 412 680 470L688 680" stroke="#ffb35c" stroke-opacity="0.45" stroke-width="3" fill="none"/>
-    <path d="M696 392Q790 360 884 374" stroke="#ffb35c" stroke-opacity="0.25" stroke-width="2" fill="none"/>
+    <path d="M716 390Q790 366 866 372Q906 392 900 470L894 680H708L702 470Q690 410 716 390z" fill="#2c2a2f"/>
+    <path d="M866 372Q906 392 900 470L894 680H840L848 470Q854 400 866 372z" fill="#000" opacity="0.35"/>
+    <path d="M716 390Q690 410 702 470L708 680" stroke="#ffb35c" stroke-opacity="0.45" stroke-width="3" fill="none"/>
+    <path d="M716 390Q790 366 866 372" stroke="#ffb35c" stroke-opacity="0.25" stroke-width="2" fill="none"/>
     <!-- the placket, turned with him -->
-    <path d="M786 384q-10 140-6 296" stroke="#1a191d" stroke-width="3" fill="none"/>
-    <g fill="#5a5660"><circle cx="783" cy="430" r="2.5"/><circle cx="781" cy="470" r="2.5"/><circle cx="780" cy="510" r="2.5"/></g>
+    <path d="M802 382q-4 140-6 298" stroke="#1a191d" stroke-width="3" fill="none"/>
+    <g fill="#5a5660"><circle cx="801" cy="400" r="2.5"/><circle cx="800" cy="440" r="2.5"/><circle cx="799" cy="480" r="2.5"/><circle cx="798" cy="520" r="2.5"/></g>
     <!-- leather suspenders -->
-    <path d="M736 386q8 140 6 294M846 380q-8 140-4 300" stroke="#6a4426" stroke-width="9" fill="none"/>
-    <path d="M736 386q8 140 6 294" stroke="#c98a4a" stroke-opacity="0.35" stroke-width="2" fill="none" transform="translate(-4 0)"/>
-    <!-- a bar towel over the far shoulder -->
-    <path d="M862 372q34 4 44 64l-20 8q-8-40-30-58z" fill="#cfc6b6"/>
-    <path d="M876 380q20 10 26 50" stroke="#a69c8a" stroke-width="2" fill="none"/>
+    <path d="M750 382q6 140 4 298M850 374q-6 140-4 306" stroke="#6a4426" stroke-width="9" fill="none"/>
+    <path d="M750 382q6 140 4 298" stroke="#c98a4a" stroke-opacity="0.35" stroke-width="2" fill="none" transform="translate(-4 0)"/>
     <!-- a short neck, an open collar -->
     <path d="M780 334h44v40h-44z" fill="#1d120e"/>
     <path d="M770 368l26 16 6-10 6 10 26-16-8-10-24 12-24-12z" fill="#3a383e"/>
@@ -277,7 +274,7 @@
     <circle cx="694" cy="448" r="14" fill="#2a1b16"/>
     <path d="M735 504q3 26 1 52" stroke="#c87a2a" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
     <!-- the other arm, coming down to the ledger -->
-    <path d="M892 398q40 30 30 104" stroke="#2c2a2f" stroke-width="36" stroke-linecap="round" fill="none"/>
+    <path d="M862 392q34 34 22 110" stroke="#2c2a2f" stroke-width="36" stroke-linecap="round" fill="none"/>
   </g>
 
   <!-- the bar counter, running off past the window -->
@@ -314,7 +311,7 @@
       <text x="74" y="8">0x14e2700 ✓</text><text x="74" y="16">0x1e28480 ✓</text>
     </g>
   </g>
-  <path d="M832 514q0 34-12 52" stroke="#2a1b16" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <path d="M794 516q-2 30-10 48" stroke="#2a1b16" stroke-width="24" stroke-linecap="round" fill="none"/>
   <g transform="translate(940 556) rotate(-6)" stroke="#b89448" stroke-width="2.5" fill="none" stroke-linecap="round">
     <ellipse cx="0" cy="0" rx="10" ry="4"/>
     <path d="M6 2l18 4M18 5l1 4M22 6l1 4"/><path d="M-4 3l-16 6M-14 7l-1 4M-18 8l-1 4"/><path d="M2 4l4 12M4 12l4 0"/>
