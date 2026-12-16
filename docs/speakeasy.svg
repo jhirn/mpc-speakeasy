@@ -203,41 +203,74 @@
     </g>
   </g>
 
-  <!-- the bartender: gaunt, slicked hair, dark glasses, wiping a glass, and in no hurry -->
+  <!-- the bartender: the runtime itself. Stocky, unhurried, eyes on his work. He pours from the
+       private reserve, keeps the books per build, and carries the keys. -->
   <g id="bartender">
-    <!-- body in shadow -->
-    <path d="M330 560q0-150 60-190q40-20 60-24h50q30 6 60 24q60 40 60 190z" fill="#14100e"/>
-    <path d="M440 350l26 60 26-60z" fill="#3a3430"/>
-    <path d="M454 352l12 10 12-10" stroke="#5a0f14" stroke-width="10" fill="none"/>
-    <!-- vest edges catching the light -->
-    <path d="M410 380q-30 60-30 180M522 380q30 60 30 180" stroke="#3a2e26" stroke-width="5" fill="none"/>
-    <!-- neck and long face -->
-    <rect x="450" y="300" width="32" height="50" fill="#3d2c22"/>
-    <path d="M412 230q0-78 54-78t54 78v34q0 58-54 70q-54-12-54-70z" fill="#6b4a36"/>
-    <!-- shadow down the right side of the face -->
-    <path d="M412 230q0-78 54-78t54 78v34q0 58-54 70q-54-12-54-70z" fill="url(#faceShade)"/>
-    <path d="M412 230q0-78 54-78t54 78v34q0 58-54 70q-54-12-54-70z" fill="url(#underLight)"/>
-    <path d="M424 208q12 14 12 40M508 208q-12 14-12 40" stroke="#000" stroke-opacity="0.25" stroke-width="6" fill="none"/>
-    <!-- slicked hair -->
-    <path d="M410 206q-4-66 56-70q62 2 58 66q-8-24-26-30q-14 10-32 22q-18-12-32-22q-18 8-24 34z" fill="#0f0b09"/>
-    <g stroke="#4a3e34" stroke-width="2" fill="none" opacity="0.8"><path d="M430 160q30-14 64-4"/><path d="M424 176q36-16 78-2"/></g>
-    <!-- round dark glasses, the lamp in them -->
-    <circle cx="444" cy="236" r="16" fill="#050505" stroke="#2a2420" stroke-width="3"/>
-    <circle cx="490" cy="236" r="16" fill="#050505" stroke="#2a2420" stroke-width="3"/>
-    <path d="M460 236h14" stroke="#2a2420" stroke-width="3"/>
-    <circle cx="438" cy="230" r="3" fill="#ffcf8a"/>
-    <circle cx="484" cy="230" r="3" fill="#ffcf8a" opacity="0.7"/>
-    <!-- hollow cheeks, thin mouth, a hard line -->
-    <path d="M424 270q8 18 18 22M508 270q-8 18-18 22" stroke="#3d2a1f" stroke-width="3" fill="none"/>
-    <path d="M450 296q16-4 34 2" stroke="#2a1a12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <path d="M466 248q-6 18 0 26" stroke="#4a3326" stroke-width="3" fill="none"/>
-    <!-- rim light from the lamp -->
-    <path d="M412 226q-2-62 40-82" stroke="#ffb35c" stroke-opacity="0.4" stroke-width="2.5" fill="none"/>
-    <!-- hands, a glass and a rag -->
-    <path d="M380 520q40-40 90-30" stroke="#14100e" stroke-width="30" stroke-linecap="round" fill="none"/>
-    <path d="M560 520q-40-40-80-34" stroke="#14100e" stroke-width="30" stroke-linecap="round" fill="none"/>
-    <path d="M452 452h40l-5 62h-30z" fill="#bfae94" opacity="0.25" stroke="#d9c7a6" stroke-opacity="0.5"/>
-    <path d="M440 488q30-16 64 4q-10 26-34 26q-26 0-30-30z" fill="#4a4036"/>
+    <!-- broad back and shoulders: shirt, vest -->
+    <path d="M300 580q-6-150 50-196q40-30 110-34q70 4 112 34q56 46 50 196z" fill="#bdb3a2"/>
+    <path d="M300 580q-6-150 50-196q40-30 110-34q70 4 112 34q56 46 50 196z" fill="#000" opacity="0.35"/>
+    <path d="M372 370q40 30 90 32q50-2 90-32l20 210H352z" fill="#1d1612"/>
+    <path d="M460 404l-26 176M460 404l26 176" stroke="#0e0a08" stroke-width="3"/>
+    <g fill="#9a7a3a"><circle cx="452" cy="452" r="4"/><circle cx="447" cy="490" r="4"/><circle cx="442" cy="528" r="4"/></g>
+    <!-- tie, loosened -->
+    <path d="M452 372l14 10-6 70-12 12-10-14 6-68z" fill="#4a1418"/>
+    <!-- the key ring at his belt -->
+    <g transform="translate(540 540)">
+      <circle cx="0" cy="0" r="12" fill="none" stroke="#9a7a3a" stroke-width="3"/>
+      <g stroke="#b89448" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M-4 10l-6 34M-8 30h-6M-9 38h-5"/><circle cx="-2" cy="12" r="0"/>
+        <path d="M6 10l8 30M11 28l6-2M13 36l6-2"/>
+        <path d="M0 12v36M0 38h6M0 44h5"/>
+      </g>
+      <g fill="none" stroke="#b89448" stroke-width="2.5"><circle cx="-4" cy="8" r="4"/><circle cx="6" cy="9" r="4"/><circle cx="0" cy="10" r="4"/></g>
+    </g>
+    <!-- neck -->
+    <path d="M430 320h56v44h-56z" fill="#8a5a3c"/>
+    <!-- head, three-quarters to the left, looking down at the pour -->
+    <path d="M394 254q-2-72 62-80q66 2 70 74q2 40-14 66q-18 30-54 34q-34-4-52-30q-12-22-12-64z" fill="#a86f4a"/>
+    <!-- jowl and shade on the far side -->
+    <path d="M470 176q56 8 56 72q2 40-14 66q-18 30-54 34z" fill="#000" opacity="0.28"/>
+    <!-- ear -->
+    <path d="M512 252q16-6 18 14q0 22-18 22z" fill="#8a5a3c"/>
+    <!-- hair: grey at the sides, thin on top, combed back -->
+    <path d="M400 236q-6-58 56-66q60 2 68 60q-10-22-28-28q-30-6-56 2q-26 8-40 32z" fill="#4a4640"/>
+    <path d="M506 210q16 18 18 42l-10 4q-2-24-14-40z" fill="#8f8a82"/>
+    <!-- the green visor, and the green light it throws on his brow -->
+    <path d="M388 214q60-30 140-8l-6 14q-66-18-128 8z" fill="#1f6b3a" opacity="0.9"/>
+    <path d="M380 222q70-34 156-6l-4 8q-80-24-146 8z" fill="#2f8a4c" opacity="0.55"/>
+    <path d="M396 228q60-16 120-2l-4 26q-56-14-112 0z" fill="#3fa060" opacity="0.18"/>
+    <rect x="388" y="210" width="140" height="6" fill="#0f0b09" opacity="0.6" transform="rotate(-6 458 213)"/>
+    <!-- heavy brows; lids lowered, eyes on the glass -->
+    <path d="M412 246q18-8 36-2M470 242q16-6 30 0" stroke="#2a2420" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M416 262q14 6 28 0M472 258q12 6 24 0" stroke="#2a1a12" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <!-- a nose that's been broken once, pointing at his work -->
+    <path d="M448 262q-14 16-16 30q6 6 18 2" stroke="#6e4228" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- salt-and-pepper moustache, a settled mouth -->
+    <path d="M420 304q20-14 40-4q16-8 32 2q-8 10-30 8q-24 6-42-6z" fill="#6e6a64"/>
+    <path d="M432 320q18 6 36 0" stroke="#5a3420" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- an old scar through the far brow -->
+    <path d="M486 236l10 20" stroke="#6e4228" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- lamp light on the near cheek and shoulder -->
+    <path d="M394 254q-2-72 62-80" stroke="#ffb35c" stroke-opacity="0.45" stroke-width="3" fill="none"/>
+    <path d="M350 384q40-30 110-34" stroke="#ffb35c" stroke-opacity="0.35" stroke-width="3" fill="none"/>
+
+    <!-- the pouring arm: sleeve rolled, garter, the private reserve -->
+    <path d="M362 396q-50 6-70 44" stroke="#bdb3a2" stroke-width="40" stroke-linecap="round" fill="none"/>
+    <path d="M322 404q-10 8-14 22" stroke="#7a1d2c" stroke-width="6" fill="none"/>
+    <path d="M292 442q-14-14-26-34" stroke="#a86f4a" stroke-width="26" stroke-linecap="round" fill="none"/>
+    <g transform="translate(237 473) rotate(-143)">
+      <path d="M14 0h14v30q14 8 14 26v74H0V56q0-18 14-26z" fill="#241608"/>
+      <rect x="4" y="74" width="34" height="34" fill="#6f6248"/>
+      <text x="21" y="88" text-anchor="middle" font-size="6.5" fill="#1a120b">PRIVATE</text>
+      <text x="21" y="97" text-anchor="middle" font-size="6.5" fill="#1a120b">RESERVE</text>
+      <text x="21" y="105" text-anchor="middle" font-size="5" fill="#1a120b">0x14e2700</text>
+    </g>
+    <!-- the pour -->
+    <path d="M220 462q-4 40-2 80" stroke="#c87a2a" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+    <!-- the other hand flat on the ledger -->
+    <path d="M556 400q50 30 40 120" stroke="#bdb3a2" stroke-width="38" stroke-linecap="round" fill="none"/>
+    <path d="M590 488q8 30 0 54" stroke="#a86f4a" stroke-width="26" stroke-linecap="round" fill="none"/>
   </g>
 
   <!-- the bar counter, running away to the window -->
@@ -259,15 +292,24 @@
   <path d="M708 162L470 600H1050L812 162z" fill="url(#cone)"/>
 
   <!-- on the bar: an ashtray smoking on its own, a glass nobody finished -->
-  <g transform="translate(120 572)">
+  <g transform="translate(60 580)">
     <ellipse cx="40" cy="22" rx="40" ry="10" fill="#2a2420"/>
     <ellipse cx="40" cy="18" rx="34" ry="7" fill="#0f0b09"/>
     <path d="M46 16h30" stroke="#d9d0c0" stroke-width="5" stroke-linecap="round"/>
     <circle cx="78" cy="16" r="3" fill="#ff5a2a" filter="url(#glow)"/>
   </g>
-  <g transform="translate(260 540)">
-    <path d="M0 0h34l-4 52H4z" fill="#d9c7a6" opacity="0.18" stroke="#d9c7a6" stroke-opacity="0.45"/>
-    <path d="M3 30h28l-2 20H5z" fill="#8a4a16" opacity="0.8"/>
+  <g transform="translate(198 540)">
+    <path d="M0 0h38l-4 54H4z" fill="#d9c7a6" opacity="0.2" stroke="#d9c7a6" stroke-opacity="0.5"/>
+    <path d="M3 34h32l-2 18H5z" fill="#c87a2a" opacity="0.8"/>
+  </g>
+  <!-- the ledger: an address per line, checked off for this build -->
+  <g transform="translate(520 532) skewX(-24) rotate(-6)">
+    <rect width="150" height="52" fill="#d9c7a6" opacity="0.85"/>
+    <path d="M75 0v52" stroke="#6f6248" stroke-width="2"/>
+    <g font-family="Courier, monospace" font-size="6.5" fill="#2a1a12" opacity="0.9">
+      <text x="6" y="12">3.11 ·1129</text><text x="6" y="22">0x1e63960 ✓</text><text x="6" y="32">0x1e25880 ✓</text><text x="6" y="42">0x2113890 ✓</text>
+      <text x="80" y="12">LEARN</text><text x="80" y="22">0x14e2700 ✓</text><text x="80" y="32">0x1e28320 ✓</text><text x="80" y="42">0x1e28480 ✓</text>
+    </g>
   </g>
 
   <!-- the regulars, slumped over the bar, minding their own business.
