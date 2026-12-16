@@ -2,13 +2,13 @@
 
 What Speakeasy can do, how, and on which builds. Three lists:
 
-1. **[On tap](#1-on-tap-working-today):** working today, in MPC Sidekick's `addin/panel.c`, moving here.
-2. **[In the back](#2-in-the-back-being-worked-out):** being worked out.
+1. **[Working today](#1-working-today),** in MPC Sidekick's `addin/panel.c`, moving here.
+2. **[Being worked out](#2-being-worked-out).**
 3. **[From other add-ons](#3-from-other-add-ons):** what we plan to take over from other add-ons,
    so they can become clients.
 
-Plus what stays **[off the menu](#4-off-the-menu-official-routes-exist)** because an official
-route exists.
+Plus what's **[out of scope](#4-out-of-scope-official-routes-exist)** because an official route
+exists.
 
 Evidence tags: **[dv]** verified on our device (Live III, MPC OS 3.11), **[xv]** verified by
 another project (credited), **[p0]** not verified yet.
@@ -18,7 +18,7 @@ the running app, with the Ghidra address (+0x100000) in brackets.
 
 ---
 
-## 1. On tap: working today
+## 1. Working today
 
 ### Front panel (every build with a panel map)
 
@@ -72,7 +72,7 @@ trampoline runs the original 4 instructions (an `adrp` rewritten as a literal lo
 
 ---
 
-## 2. In the back: being worked out
+## 2. Being worked out
 
 | Capability | What we know | |
 |---|---|---|
@@ -106,9 +106,10 @@ taken without asking the author.
 
 ---
 
-## 4. Off the menu: official routes exist
+## 4. Out of scope: official routes exist
 
-Speakeasy doesn't do these; the controller API (Lua) already does, and clients should use it:
+Speakeasy doesn't do these; the controller API (Lua) does, and clients should use it. If the API
+gains something Speakeasy does, Speakeasy drops it.
 
 - Q-Link values and turning them (`Twist`, `SetValue`, or a MIDI port bound to the Q-Links).
 - Touching a Q-Link (`qlink.Touch()`).
